@@ -1,20 +1,20 @@
-Install
+#Install
 
 http://www.guru99.com/cucumber-installation.html
 
-Sample
+#Sample
 
 https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
 
 https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder
 
-Run
+#Run
 
 cd C:\Ruby22-x64\cucumbertest\suit1
 
 cucumber -f pretty -x -d
 
-Theory
+#Theory
 
 https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_.28Language.29
 
