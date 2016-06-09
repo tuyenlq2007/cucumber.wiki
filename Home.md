@@ -2,6 +2,10 @@ Install
 
 http://www.guru99.com/cucumber-installation.html
 
+First Sample
+
+https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
+
 Theory
 
 https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_.28Language.29
