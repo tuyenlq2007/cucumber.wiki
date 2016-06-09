@@ -12,7 +12,7 @@ https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder
 
 cd C:\Ruby22-x64\cucumbertest\suit1
 
-cucumber -f pretty -x -d
+cucumber features --format html --out reports.html
 
 #Theory
 
