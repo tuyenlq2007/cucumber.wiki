@@ -1,0 +1,56 @@
+Feature: Withdraw Fixed Amount
+	The "Withdraw Cash" menu contains several fixed amounts to
+	speed up transactions for users.
+	
+Background: navigate page
+	Given User Navigate to LogIn Page "http://google.com"
+	
+Scenario Outline: Withdraw fixed amount
+	Given I have <Balance> in my account
+	When I choose to withdraw the fixed amount of <Withdrawal>
+	And I get <Received>
+	
+Examples:
+| Balance | Withdrawal | Received | Remaining |
+| 500 | "50" | $50 | 450 |
+| 501 | "100" | $100 | 400 |
+| 502 | "200" | $200 | 300 |
+
+
+
+
+
+
+
+
+package stepDefinition;
+
+import cucumber.api.java.en.And;
+import cucumber.api.java.en.Given;
+import cucumber.api.java.en.When;
+
+public class Test_Steps {
+
+	
+
+	@Given("^User Navigate to LogIn Page \"(.*?)\"$")
+	public void user_Navigate_to_LogIn_Page(final String m_url)
+			throws Throwable {
+		
+	}
+
+	@Given("I have (\\d+) in my account")
+	public void i_have_$_in_my_account(int x) {
+		
+	}
+
+	@When("^I choose to withdraw the fixed amount of \"([^\"]*)\"$")
+	public void i_choose_to_withdraw_the_fixed_amount_of_$(String x) {
+		
+	}
+
+	@And("^I get \\$(\\d+)$")
+	public void i_get_$(int input) {
+	 
+	}
+}
