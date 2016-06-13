@@ -9,17 +9,16 @@ Scenario Outline: Withdraw fixed amount
 	Given I have <Balance> in my account
 	When I choose to withdraw the fixed amount of <Withdrawal>
 	And I get <Received>
+	And I compare
+	And I ate
+	And I share <Received>
+	And I do <Received>
 	
 Examples:
 | Balance | Withdrawal | Received | Remaining |
 | 500 | "50" | $50 | 450 |
 | 501 | "100" | $100 | 400 |
 | 502 | "200" | $200 | 300 |
-
-
-
-
-
 
 
 
@@ -53,4 +52,20 @@ public class Test_Steps {
 	public void i_get_$(int input) {
 	 
 	}
+	
+	@And("^I do \\$(100|250)$")
+	public void i_do_$(int input) {
+	 
+	}
+	
+	@And("^I share \\$(.*)$")
+	public void i_share_$(int input) {
+	 
+	}
+
+	@And("^I (?:compare|ate)$")
+	public void i_compare_$() {
+	 
+	}
+	
 }
