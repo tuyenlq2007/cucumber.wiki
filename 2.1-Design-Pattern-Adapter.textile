@@ -1,0 +1,40 @@
+package com.practice.tdd;
+
+public interface Adapter {
+
+}
+
+
+package com.practice.tdd;
+
+public class Test {
+
+	public static class Socket implements Adapter {
+		public Socket(){};
+	}
+	
+	public static class NotFixedSocket {}
+	
+	public static class UsingSocket{
+	
+		public UsingSocket(Adapter a) {
+			// TODO Auto-generated constructor stub
+		}
+
+	}
+	
+	public static class Adaptee implements Adapter{
+	
+		public Adaptee(NotFixedSocket b) {
+			// TODO Auto-generated constructor stub
+		}}
+
+	public static void main(final String[] args) {
+			
+		Socket a = new Socket();
+		NotFixedSocket b=new NotFixedSocket();
+		Adapter adap=new Adaptee(b);
+		UsingSocket d = new UsingSocket(a);
+		UsingSocket d1 = new UsingSocket(adap);
+	}
+}
