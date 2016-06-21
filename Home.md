@@ -2,6 +2,10 @@
 
 http://www.guru99.com/cucumber-installation.html
 
+###watir:
+
+gem install --no-ri --no-rdoc watir-webdriver
+
 #Sample
 
 https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
