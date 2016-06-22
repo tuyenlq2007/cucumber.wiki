@@ -31,6 +31,8 @@ https://github.com/cucumber/gherkin
 
 #Ruby
 
+http://rubylearning.com/satishtalim/features.html
+
 http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
 
