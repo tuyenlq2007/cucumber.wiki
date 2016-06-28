@@ -31,10 +31,11 @@ https://github.com/cucumber/gherkin
 
 #Ruby
 
-http://rubylearning.com/satishtalim/features.html
+https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Operators
 
 http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
+http://rubylearning.com/satishtalim/features.html
 
 #Cucumber Regular Expression
 
