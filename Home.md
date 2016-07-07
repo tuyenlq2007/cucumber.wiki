@@ -1,3 +1,5 @@
+#Using Tesseract with Selenium WebDriver for checking text on images using OCR
+
 #Install
 
 http://www.guru99.com/cucumber-installation.html
