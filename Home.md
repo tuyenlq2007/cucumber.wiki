@@ -31,6 +31,12 @@ cd C:\Ruby22-x64\cucumbertest\suit1
 
 cucumber features --format html --out reports.html
 
+cucumber -f RtfFormatter > report.rtf
+
+cucumber bank.feature
+
+cucumber features/bank.feature
+
 #Theory
 
 https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_.28Language.29
