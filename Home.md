@@ -10,6 +10,11 @@ gem install --no-ri --no-rdoc watir-webdriver
 
 gem install rhc
 
+###rtf
+gem install rtf
+
+cucumber -f RtfFormatter first.feature > report.rtf
+
 #Sample
 
 https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
