@@ -4,6 +4,10 @@
 
 http://www.guru99.com/cucumber-installation.html
 
+###selenium
+
+gem install selenium-webdriver
+
 ###watir:
 
 gem install --no-ri --no-rdoc watir-webdriver
