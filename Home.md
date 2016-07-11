@@ -19,6 +19,10 @@ gem install rtf
 
 cucumber -f RtfFormatter first.feature > report.rtf
 
+#ruby install perceptualdiff
+
+gem install rpdiff
+
 #Sample
 
 https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
