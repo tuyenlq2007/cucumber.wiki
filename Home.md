@@ -54,6 +54,8 @@ https://github.com/cucumber/gherkin
 
 https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Operators
 
+http://ruby-doc.org/core-2.1.2/File.html
+
 http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
 http://rubylearning.com/satishtalim/features.html
