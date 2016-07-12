@@ -1,0 +1,168 @@
+repository.repository
+GoogleWebText=>name=q
+
+
+#encoding: utf-8
+#bank.feature
+Feature: Banking
+
+#Background:
+#    Given open "firefox"
+#	 Given navigate_to "https://google.com"
+
+Scenario: Suite set up
+    Given open "firefox"
+	Given navigate_to "https://google.com"
+
+Scenario: Deposit
+	When I have $0 in my account
+	# ...
+
+Scenario: Withdrawal
+	When I have $100 in my accounts
+	# ...
+
+Scenario: Withdrawal
+	When I have $1000 in my accountss
+	# ...
+
+Scenario: Withdrawal
+	When I have $1000 in my accountsss
+	# ...
+
+Scenario: Deposit
+	When setWebtext "GoogleWebText" value "100"
+	And submit "GoogleWebText"
+	
+Scenario: Suite tear down
+    Then close
+
+
+
+
+
+
+#encoding: utf-8
+#bank_steps.rb
+require "selenium-webdriver"
+require 'singleton'
+
+Before do
+	@cust1=Klass.instance	
+	mpro = Properties.new()			
+	@hash = mpro.load_properties('C:\Ruby22-x64\cucumbertest\suit1\features\step_definitions\repository.properties')
+end
+
+##Senario4-Selenium
+Given /^open "(.*?)"$/ do |browser|
+	@cust1.setdriver(browser)
+end
+
+Given /^navigate_to "(.*?)"$/ do |url|
+	@cust1.getdriver.navigate.to url
+end
+
+
+When /^I have \$(\d+) in my account$/ do |balance|
+	element = @cust1.getdriver.find_element(:name, 'q')
+	element.send_keys balance
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+When /^I have \$(\d+) in my accounts$/ do |balance|
+	element = @cust1.getdriver.find_element(:name, 'q')
+	element.send_keys balance
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+When /^I have \$(\d+) in my accountss$/ do |balance|
+	loca = Locator.new()
+	element = loca.convertLocator(@cust1.getdriver, 'name=q')
+	element.send_keys balance
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+When /^I have \$(\d+) in my accountsss$/ do |balance|
+	loca = Locator.new()
+	element = loca.convertLocator(@cust1.getdriver, @hash["GoogleWebText"])
+	element.send_keys balance
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+When /^setWebtext "(.*?)" value "(.*?)"$/ do |objectname, value|
+	puts objectname
+	loca = Locator.new()	
+	element = loca.convertLocator(@cust1.getdriver, @hash[objectname])
+	element.send_keys value
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+And /^submit "(.*?)"$/ do |objectname|
+	loca = Locator.new()
+	element = loca.convertLocator(@cust1.getdriver, @hash[objectname])	
+	element.submit
+
+	puts @cust1.getdriver.title
+end
+
+Then /^close$/ do
+	@cust1.getdriver.quit
+end
+
+####IMPLEMENTATION#######
+#########################
+#Singleton
+class Klass
+include Singleton    
+@@driver = nil
+	def setdriver(sValue)	
+		#if @@driver.nil?
+			case sValue
+			 when "firefox" then @@driver = Selenium::WebDriver.for :firefox	    
+			 when "chrome" then @@driver = Selenium::WebDriver.for :chrome 		 
+			 else @@driver = nil
+			end		
+		#end
+	end
+	def getdriver()	
+		#if @@driver.nil?
+		#	@@driver = Selenium::WebDriver.for :firefox			
+		#end
+		return @@driver
+	end
+end
+
+#convert locator
+class Locator
+	def convertLocator(driver, sValue)	
+		case (sValue.split('='))[0]
+		 when "name" then return driver.find_element(:name, (sValue.split('='))[1])	    		 
+		end	
+	end
+end
+
+#hash read properties
+class Properties
+	def load_properties(properties_filename)
+    properties =  Hash.new()
+    File.open(properties_filename, 'r') do |properties_file|
+      properties_file.read.each_line do |line|
+        line.strip!
+        if (line.include?'=>')
+          properties[(line.split('=>'))[0]] = (line.split('=>'))[1]
+        end
+      end      
+    end
+    return properties
+  end
+end
