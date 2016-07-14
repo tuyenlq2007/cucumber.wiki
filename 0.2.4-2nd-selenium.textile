@@ -1,0 +1,274 @@
+#repository.properties
+GoogleWebText=>name==q
+CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header span.k-dropdown-wrap.k-state-default
+CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
+CHILDREN_CAPCOLOR1=>class_name==k-item
+Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
+tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+
+#encoding: utf-8
+#bank.feature
+Feature: Banking
+
+#Background:
+#    Given open "firefox"
+#	 Given navigate_to "https://google.com"
+
+Scenario: Suite set up
+    Given open "firefox"
+	Given navigate_to "https://google.com"
+	#Given navigate_to "http://demos.telerik.com/kendo-ui/dropdownlist/index"
+	
+# Scenario: Deposit	
+	# When I have $0 in my account
+	# # ...
+
+# Scenario: Withdrawal
+	# When I have $100 in my accounts
+	# # ...
+
+# Scenario: Withdrawal
+	# When I have $1000 in my accountss
+	# # ...
+
+# Scenario: Withdrawal
+	# When I have $1000 in my accountsss
+	# # ...
+
+ Scenario: Deposit
+	 When setWebtext "GoogleWebText" value "100"
+	 And submit "GoogleWebText"
+	 And waitforPage "100"
+	 When wait 3
+	
+ Scenario: Dropdownlist
+	 Given navigate_to "http://demos.telerik.com/kendo-ui/dropdownlist/index"
+	 When clickDropdownlist "CAPCOLOR"
+	 When wait 1
+	 When selectDropdownlistByValue "CHILDREN_CAPCOLOR" value "Grey"	
+
+ Scenario: GetWebtableCells
+	 Given navigate_to "http://demos.telerik.com/kendo-ui/grid/filter-row"
+	 When getWebtableCells "Order" row 1 col 1	
+	 Then compare_output_with "10248"
+
+ Scenario: GetWebtableCells
+	 Given navigate_to "http://demos.telerik.com/kendo-ui/grid/filter-row"
+	 When wait 1
+	 When getWebtableAndcomparewith "tableOrder" rows 3 cols 3:
+	 | 0 | 1 |2|
+	 | 10248 | Vins et alcools Chevalier |32.38|
+	 | 10249 | Toms Spezialitäten |11.61|
+	 | 10250 | Hanari Carnes |65.83|
+	
+Scenario: Suite tear down
+    Then close
+
+
+#encoding: utf-8
+#bank_steps.rb
+require "selenium-webdriver"
+require 'singleton'
+
+Before do
+	@output = ""
+	@sel = SeleniumAPI.new()
+end
+
+##Senario4-Selenium
+Given /^open "(.*?)"$/ do |browser|
+	@sel.open(browser)
+end
+
+Given /^navigate_to "(.*?)"$/ do |url|
+	@sel.navigate_to(url)
+end
+
+
+When /^setWebtext "(.*?)" value "(.*?)"$/ do |objectname, value|	
+	@sel.setwebtext(objectname, value)
+end
+
+And /^submit "(.*?)"$/ do |objectname|
+	@sel.submit(objectname)
+end
+
+And /^waitforPage "(.*?)"$/ do |expected|
+	@sel.waiforpage(expected)
+end
+
+When /^clickDropdownlist "(.*?)"$/ do |objectname|
+	@sel.clickelement(objectname)
+end
+
+When /^wait (\d+)$/ do |time|
+	sleep time.to_i
+end
+
+When /^selectDropdownlistByValue "(.*?)" value "(.*?)"$/ do |objectname, value|
+	@sel.selectdropdownlistbyvalue(objectname, value)
+end
+
+
+When /^getWebtableCells "(.*?)" row (\d+) col (\d+)$/ do |objectname, row, col|
+	@output = @sel.getwebtablecell(objectname, row, col)
+end
+
+Then /^compare_output_with "(.*?)"$/ do |value|
+	#@output.should equal(value)
+	expect(@output).to eq(value)
+end
+
+When /^getWebtableAndcomparewith "(.*?)" rows (\d+) cols (\d+):$/ do |objectname, rows, cols, table|
+	hashers = []
+	table.hashes.each do |hash|
+		hashers << hash
+	end
+	#puts @sel.getwebtable(objectname, rows.to_i-1, cols.to_i-1)	
+	expect(@sel.getwebtable(objectname, rows.to_i-1, cols.to_i-1)).to eq(hashers)
+end
+
+Then /^close$/ do
+	@sel.close
+end
+
+####IMPLEMENTATION#######
+#########################
+#Singleton
+class Klass
+include Singleton    
+@@driver = nil
+	def setdriver(sValue)	
+		#if @@driver.nil?
+			case sValue
+			 when "firefox" then @@driver = Selenium::WebDriver.for :firefox	    
+			 when "chrome" then @@driver = Selenium::WebDriver.for :chrome 		 
+			 else @@driver = nil
+			end		
+		#end
+	end
+	def getdriver()	
+		#if @@driver.nil?
+		#	@@driver = Selenium::WebDriver.for :firefox			
+		#end
+		return @@driver
+	end
+end
+
+#convert locator
+class Locator
+	def convertLocator(driver, sValue)	
+		case (sValue.split('=='))[0]
+		 when "name" then return driver.find_element(:name, (sValue.split('=='))[1])	    		 
+		 when "css" then return driver.find_element(:css, (sValue.split('=='))[1])	    		 
+		 when "xpath" then return driver.find_element(:xpath, (sValue.split('=='))[1])	    		 
+		end	
+	end
+	
+	def convertLocators(driver, sValue)	
+		case (sValue.split('=='))[0]
+		 when "name" then return driver.find_elements(:name, (sValue.split('=='))[1])	    		 
+		 when "css" then return driver.find_elements(:css, (sValue.split('=='))[1])	    		 
+		 when "xpath" then return driver.find_elements(:xpath, (sValue.split('=='))[1])	    		 
+		end	
+	end
+	
+end
+
+#hash read properties
+class Properties
+	def load_properties(properties_filename)
+	properties =  {}
+    #properties =  Hash.new()
+    File.open(properties_filename, 'r') do |properties_file|
+      properties_file.read.each_line do |line|
+        line.strip!
+        if (line.include?'=>')
+          properties[(line.split('=>'))[0].to_sym] = (line.split('=>'))[1]
+        end
+      end      
+    end
+    return properties
+  end
+end
+
+#SeleniumAPI
+class SeleniumAPI
+
+	def initialize()
+		@cust=Klass.instance		      
+		mpro = Properties.new()	
+		@hash = mpro.load_properties('./features/step_definitions/repository.properties')
+		@loca = Locator.new()
+	end
+   
+	def open(browser)
+		@cust.setdriver(browser)
+	end
+	
+	def navigate_to(url)
+		@cust.getdriver.navigate.to url
+	end
+	
+	def setwebtext(name, value)		
+		element = @loca.convertLocator(@cust.getdriver, @hash[name.to_sym])
+		element.send_keys value
+	end
+	
+	def submit(name)		
+		element = @loca.convertLocator(@cust.getdriver, @hash[name.to_sym])
+		element.submit
+	end
+	
+	def close()		
+		@cust.getdriver.quit
+	end
+	
+	def waiforpage(expected)
+		wait = Selenium::WebDriver::Wait.new(:timeout => 15)
+		/#{expected}/.match(@cust.getdriver.page_source)
+	end
+	
+	def clickelement(name)
+		element = @loca.convertLocator(@cust.getdriver, @hash[name.to_sym])
+		element.click
+	end
+	
+	def selectdropdownlistbyvalue(name, value)
+		elements = @loca.convertLocators(@cust.getdriver, @hash[name.to_sym])
+		begin
+			for i in 0..elements.size - 1			
+				elements.each { |elm| elm.click if elm.text == value }
+			end
+		#rescue me
+		rescue Exception => e
+			puts e
+		end	
+	end
+	
+	def getwebtablecell(name, row, col)
+		ha = @hash[name.to_sym]
+		ha.sub! 'row', "#{row}"
+		ha.sub! 'col', "#{col}"
+		element = @loca.convertLocator(@cust.getdriver, ha)
+		return element.text
+	end	
+
+	def getwebtable(name, irows, icols)		
+		table_hashers = []		
+		mytable = @loca.convertLocator(@cust.getdriver, @hash[name.to_sym])	
+		rows_table = mytable.find_elements(:tag_name,"tr")
+		#for i in 0..rows_table.size - 1
+		for i in 0..irows
+			tablehash =  Hash.new()
+			columns_row = rows_table[i].find_elements(:tag_name,"td")
+			#for j in 0..columns_row.size - 1		
+			for j in 0..icols				
+				tablehash["#{j}"] = columns_row[j].text			
+			end			
+			table_hashers <<tablehash
+		end
+		return table_hashers
+	end	
+end
