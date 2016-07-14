@@ -41,6 +41,14 @@ cucumber bank.feature
 
 cucumber features/bank.feature
 
+cucumber bank.feature
+cucumber features/bank.feature --format html --out reports.html
+
+cucumber drawing.feature --format html --out reports.html
+
+ruby.rb
+python python.py
+
 #Theory
 
 https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_.28Language.29
