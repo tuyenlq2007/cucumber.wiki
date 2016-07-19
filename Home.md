@@ -68,6 +68,13 @@ http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
 http://rubylearning.com/satishtalim/features.html
 
+#Sqllite3
+
+http://www.skorks.com/2009/08/installing-and-using-sqlite-with-ruby-on-windows/
+
+gem install sqlite3-ruby
+
+
 #Cucumber Regular Expression
 
 http://agileforall.com/wp-content/uploads/2011/08/Cucumber-Regular-Expressions-Cheat-Sheet.pdf
