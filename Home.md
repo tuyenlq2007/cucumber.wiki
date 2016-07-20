@@ -85,6 +85,10 @@ http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
 http://rubylearning.com/satishtalim/features.html
 
+##Design Pattern
+
+https://github.com/nslocum/design-patterns-in-ruby
+
 #Sqllite3
 
 http://www.skorks.com/2009/08/installing-and-using-sqlite-with-ruby-on-windows/
