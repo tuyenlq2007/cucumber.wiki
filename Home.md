@@ -29,7 +29,24 @@ https://blog.codecentric.de/en/2013/08/cucumber-setup-basics/
 
 https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder
 
+#install run parallel
+gem install parallel_tests
+
+###config report
+create C:\Ruby22-x64\cucumbertest\suit1\config\cucumber.yml
+Put cucumber.yml contents
+default: --format html --out report<%= ENV['TEST_ENV_NUMBER'] %>.html
+
+
 #Run
+
+cd C:\Ruby22-x64\cucumbertest\suit1
+#run private feature
+cucumber features/bank.feature --format html --out reports.html
+#run paralell features
+parallel_cucumber features
+
+
 
 cd C:\Ruby22-x64\cucumbertest\suit1
 
