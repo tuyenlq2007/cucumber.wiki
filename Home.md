@@ -135,3 +135,10 @@ gem install sqlite3-ruby
 #Cucumber Regular Expression
 
 http://agileforall.com/wp-content/uploads/2011/08/Cucumber-Regular-Expressions-Cheat-Sheet.pdf
+
+#AutoIT
+
+gem install au3
+
+http://www.rubydoc.info/gems/au3/0.1.2/AutoItX3/Window
+
