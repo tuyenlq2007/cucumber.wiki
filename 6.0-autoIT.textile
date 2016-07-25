@@ -1,3 +1,5 @@
+http://selenium-anyway.blogspot.com/2013/11/autoit-with-ruby.html
+
 AutoIT V3  installation  with Ruby
 
 
