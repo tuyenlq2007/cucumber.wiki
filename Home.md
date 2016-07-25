@@ -32,17 +32,17 @@ cd C:\Ruby22-x64\cucumbertest\suit1
 
 C:\Ruby22-x64\bin\cucumber.bat features/bank_sel_compound.feature --format html --out reports.html
 
-###selenium
+#selenium
 
 gem install selenium-webdriver
 
-###watir:
+#watir:
 
 gem install --no-ri --no-rdoc watir-webdriver
 
 gem install rhc
 
-###rtf
+#rtf
 gem install rtf
 
 cucumber -f RtfFormatter first.feature > report.rtf
@@ -60,7 +60,7 @@ https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder
 #install run parallel
 gem install parallel_tests
 
-###config report
+#config report
 create C:\Ruby22-x64\cucumbertest\suit1\config\cucumber.yml
 Put cucumber.yml contents
 default: --format html --out report<%= ENV['TEST_ENV_NUMBER'] %>.html
@@ -96,6 +96,8 @@ python python.py
 
 #Theory
 
+
+
 https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_.28Language.29
 
 https://github.com/cucumber
@@ -104,6 +106,8 @@ https://github.com/cucumber/gherkin
 
 
 #Ruby
+
+http://ruby-doc.org/core-2.2.0/doc/syntax/assignment_rdoc.html
 
 https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Operators
 
