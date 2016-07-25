@@ -4,6 +4,34 @@
 
 http://www.guru99.com/cucumber-installation.html
 
+#Folder
+
+C:\Ruby22-x64\cucumbertest
+
+C:\Ruby22-x64\cucumbertest\suit1
+
+C:\Ruby22-x64\cucumbertest\suit1\config
+
+C:\Ruby22-x64\cucumbertest\suit1\features
+
+bank.feature
+
+C:\Ruby22-x64\cucumbertest\suit1\features\step_definitions
+
+bank_steps.rb
+
+C:\Ruby22-x64\cucumbertest\suit1\features\support
+
+env.rb
+
+#Jenkins
+
+Execute Windows Batch Command
+
+cd C:\Ruby22-x64\cucumbertest\suit1
+
+C:\Ruby22-x64\bin\cucumber.bat features/bank_sel_compound.feature --format html --out reports.html
+
 ###selenium
 
 gem install selenium-webdriver
