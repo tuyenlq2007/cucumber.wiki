@@ -1,3 +1,53 @@
+AutoIT V3  installation  with Ruby
+
+
+Install Ruby193 in your System
+
+Open Command prompt with Ruby and install below given gem
+
+C:/> gem install au3
+
+C:/>gem install win32-api
+
+Download  “AutoItX3.dll”  and  paste under installed “Ruby193/bin”  folder.
+
+
+Link to download AutoItX3.dll
+ http://www.wincabs.com/free-dll/?db=a&file=Autoitx3
+
+AutoIT Script with Ruby
+----------------------------------------------------
+require "au3"
+  #Run notepad
+pid=AutoItX3.run("notepad.exe")
+  #Wait for the window to exist
+AutoItX3::Window.wait("Un")
+  #The start of the title is enough to find it
+  #Get a reference to it
+window = AutoItX3::Window.new("Un")
+  #Bring it to the front
+window.activate
+  #Get the text control
+edit = window.focused_control
+  #Set the text. You should also have a look on the AutoItX3.send_keys   #method.
+edit.text = "ABCDEFG“
+         # to sleep the window for 3 seconds
+sleep 3.0
+        #Click the File Menu in Notepad
+AutoItX3.mouse_click(239,247)
+sleep 2.0
+       #Click the Close button in notepad.
+AutoItX3.mouse_click(1219, 226)
+---------------------------------------------------------------------
+
+•Save the above code as “auto1.rb”.
+
+•Run that  “auto1.rb” in Ruby.
+ 
+AutoItX3 script help:
+For any AutoItX3 ruby commands please visit below website
+http://www.ruby-doc.org/gems/docs/a/au3-0.1.1/AutoItX3/Control.html
+
 require "win32/api"
 MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
 MessageBox.call(0, "Text here", "title here", 0)
