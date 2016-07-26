@@ -63,3 +63,7 @@ cd C:\Ruby22-x64
 rake features
 
 
+5) Install Jenkins
+You can try Jenkins right from your web browser without installing anything.56
+Or you can download the .war file57 and run it from the command line.
+$ java -jar jenkins.war
