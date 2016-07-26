@@ -11,7 +11,13 @@ C:/> gem install au3
 
 C:/>gem install win32-api
 
-Download  “AutoItX3.dll”  and  paste under installed “Ruby193/bin”  folder.
+
+
+Download AutoItX3_x64.dll
+
+Copy to C:\Ruby\bin
+
+and rename AutoItX3.dll
 
 
 Link to download AutoItX3.dll
