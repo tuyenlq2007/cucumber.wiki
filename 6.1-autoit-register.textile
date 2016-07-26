@@ -11,6 +11,8 @@ regsvr32 C:\Ruby\bin\AutoItX3_x64.dll
 
 try below code
 
+http://3qilabs.com/watir-autoit-and-file-downloads/
+
 # #require "win32/api"
 # #MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
 # #MessageBox.call(0, "Text here", "title here", 0)
