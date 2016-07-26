@@ -1,0 +1,65 @@
+Using rake
+1) In C:\Ruby22-x64
+create Rakefile.rb
+
+
+require 'rubygems'
+require 'cucumber'
+require 'cucumber/rake/task'
+
+Cucumber::Rake::Task.new(:features) do |t|
+  t.cucumber_opts = "features --format pretty"
+end
+
+
+2) Run
+cucumber --init
+
+will having
+
+C:\Ruby22-x64\features
+
+C:\Ruby22-x64\features\step_definitions
+
+C:\Ruby22-x64\features\support
+
+create
+
+C:\Ruby22-x64\features\properties
+
+3) copy
+
+C:\Ruby22-x64\features
+
+bank.feature
+bank_sel.feature
+bank_sel_compound.feature
+first.feature
+
+C:\Ruby22-x64\features\properties
+
+repository.properties
+selenium.properties
+watir.properties
+
+
+C:\Ruby22-x64\features\step_definitions
+
+bank_steps.rb
+first_steps.rb
+repeat_steps.rb
+notverify_steps.rb
+
+
+C:\Ruby22-x64\features\support
+
+env.rb
+
+
+4) Run
+
+cd C:\Ruby22-x64
+
+rake features
+
+
