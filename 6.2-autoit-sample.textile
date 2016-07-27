@@ -1,0 +1,368 @@
+# #require "win32/api"
+# #MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
+# #MessageBox.call(0, "Text here", "title here", 0)
+# require "au3"
+# #win = AutoItX3::Window.new("Untitled - Notepad")
+# p AutoItX3::Window.exists?("Untitled - notepad")
+# pid=AutoItX3.run("notepad.exe")
+# ########
+
+# # Require the win32ole library:
+# require 'win32ole'
+# # Create an instance of the Wscript Shell:
+# wsh = WIN32OLE.new('Wscript.Shell')
+# # Try to activate the Notepad window:
+# if wsh.AppActivate('Notepad')
+    # sleep(1)
+    # # Enter text into Notepad:
+    # wsh.SendKeys('Ruby{TAB}on{TAB}Windows{ENTER}')
+    # # ALT-F to pull down File menu, then A to select Save As...:
+    # wsh.SendKeys('%F')
+    # wsh.SendKeys('A')
+    # sleep(1)
+    # if wsh.AppActivate('Save As')
+        # wsh.SendKeys('c:\temp\filename.txt{ENTER}')
+        # sleep(1)
+        # # If prompted to overwrite existing file:
+        # if wsh.AppActivate('Save As')
+            # # Enter 'Y':
+            # wsh.SendKeys('Y')
+        # end
+    # end
+    # # Quit Notepad with ALT-F4:
+    # wsh.SendKeys('%{F4}')
+# end
+
+# require 'rubygems'
+# require 'Watir'
+# require 'win32ole'
+# wsh = WIN32OLE.new('Wscript.Shell')
+# wsh.AppActivate('Chrome')
+
+
+
+##########################AUTOIT CONSOLE######################################################################
+
+# #Activate window contains title implant
+# require 'rubygems'
+# require 'win32ole'
+# ai = WIN32OLE.new("AutoItX3.Control")
+# ai.WinActivate("Watir")
+# p ai.WinGetTitle("")
+# #ai.Send ("{ENTER}")
+# p ai.WinExists("")
+# p ai.WinGetText("Home", " ")
+
+
+
+
+# #---- example: sign in to library Web site  ---
+# require 'win32ole'
+
+# def set_up
+   # @au3 = WIN32OLE.new "AutoItX3.Control"
+   # @au3.opt "WinTextMatchMode", 2
+# end
+
+# # Yeah, it's kinda old ...
+# def browse_to url
+   # @au3.Run "C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe #{url}"
+# end
+
+# def enter
+   # @au3.Send "{ENTER}"
+# end
+
+# def tab
+   # send "{TAB}"
+# end
+
+
+# def wait n
+   # @au3.Sleep n.to_i
+# end
+
+# def send s
+   # warn s
+   # @au3.Send s.to_s
+# end
+
+# def wait_for_title t
+   # @au3.WinWaitActive t.to_s
+# end
+
+# #---------------
+
+# cardnumber = '9670150903536'
+# pin        = '90873'
+# set_up
+# browse_to 'http://google.com'
+# #wait_for_title "Millennium Web Catalog"
+
+# # Make sure whole page has loaded over flakey WiFi
+# sleep  4
+
+# send cardnumber
+# tab
+# send pin
+# enter
+
+
+# #---------------
+
+
+# QueryInterface
+
+# AddRef
+
+# Release
+
+# GetTypeInfoCount
+
+# GetTypeInfo
+
+# GetIDsOfNames
+
+# Invoke
+
+# Init
+
+# AutoItSetOption
+
+# BlockInput
+
+# CDTray
+
+# ClipGet
+
+# ClipPut
+
+# ControlClick
+
+# ControlCommand
+
+# ControlDisable
+
+# ControlEnable
+
+# ControlFocus
+
+# ControlGetFocus
+
+# ControlGetHandle
+
+# ControlGetPosX
+
+# ControlGetPosY
+
+# ControlGetPosHeight
+
+# ControlGetPosWidth
+
+# ControlGetText
+
+# ControlHide
+
+# ControlListView
+
+# ControlMove
+
+# ControlSend
+
+# ControlSetText
+
+# ControlShow
+
+# ControlTreeView
+
+# DriveMapAdd
+
+# DriveMapDel
+
+# DriveMapGet
+
+# IniDelete
+
+# IniRead
+
+# IniWrite
+
+# IsAdmin
+
+# MouseClick
+
+# MouseClickDrag
+
+# MouseDown
+
+# MouseGetCursor
+
+# MouseGetPosX
+
+# MouseGetPosY
+
+# MouseMove
+
+# MouseUp
+
+# MouseWheel
+
+# Opt
+
+# PixelChecksum
+
+# PixelGetColor
+
+# PixelSearch
+
+# ProcessClose
+
+# ProcessExists
+
+# ProcessSetPriority
+
+# ProcessWait
+
+# ProcessWaitClose
+
+# RegDeleteKey
+
+# RegDeleteVal
+
+# RegEnumKey
+
+# RegEnumVal
+
+# RegRead
+
+# RegWrite
+
+# Run
+
+# RunAsSet
+
+# RunWait
+
+# Send
+
+# Shutdown
+
+# Sleep
+
+# StatusbarGetText
+
+# ToolTip
+
+# WinActivate
+
+# WinActive
+
+# WinClose
+
+# WinExists
+
+# WinGetCaretPosX
+
+# WinGetCaretPosY
+
+# WinGetClassList
+
+# WinGetClientSizeHeight
+
+# WinGetClientSizeWidth
+
+# WinGetHandle
+
+# WinGetPosX
+
+# WinGetPosY
+
+# WinGetPosHeight
+
+# WinGetPosWidth
+
+# WinGetProcess
+
+# WinGetState
+
+# WinGetText
+
+# WinGetTitle
+
+# WinKill
+
+# WinList
+
+# WinMenuSelectItem
+
+# WinMinimizeAll
+
+# WinMinimizeAllUndo
+
+# WinMove
+
+# WinSetOnTop
+
+# WinSetState
+
+# WinSetTitle
+
+# WinSetTrans
+
+# WinWait
+
+# WinWaitActive
+
+# WinWaitClose
+
+# WinWaitNotActive
+
+# GetTypeInfoCount
+
+# GetTypeInfo
+
+# GetIDsOfNames
+
+# Invoke
+
+
+# #Activate window contains title implant
+require 'win32ole'
+ai = WIN32OLE.new("AutoItX3.Control")
+#ai.WinActivate("Untitled")
+# #would type CTRL+C
+# #ai.Send "^c"
+# #would type ALT+C
+# ai.Send "{ALT}c"
+# #send left
+# sleep 1
+# ai.Send "{LWIN}"
+
+#minimze
+#ai.WinMinimizeAll
+
+#get list of window in two dimension array title and window handle
+winlist = ai.WinList("[ALL]")
+p winlist[0][0]
+p winlist[0][1]
+
+#get windown title
+#winlist[0].each do |i|
+#   p i
+#end
+
+
+#get windown handle
+#winlist[1].each do |i|
+#   p i
+#end
+
+#get windown handle of title
+ winlist[0].each_index  do |i|
+   # #p winlist[1][i] if /Google/.match winlist[0][i].to_s   
+   p winlist[0][i] if /Google - /.match winlist[0][i].to_s
+   p winlist[1][i] if /Google - /.match winlist[0][i].to_s
+ end
+
+
+ 
