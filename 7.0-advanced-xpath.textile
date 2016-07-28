@@ -69,3 +69,10 @@ numeric functions
 number(XPATH): numeric value of first match to XPATH in document order.
 sum(XPATH): the sum of an XPATH specification, where text is treated as numbers. All matches are summed.
 floor(numb), ceiling(numb), round(numb): rounding.
+
+#string-length
+xpath=//td[string-length(text())<4]
+
+#substring-after
+#<td role="gridcell" style="background-color: transparent;">VP, Engineering</td>
+xpath=//td[substring-after(text(),'VP, ')='Engineering']
