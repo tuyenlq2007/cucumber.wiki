@@ -56,8 +56,8 @@ foo//bar is the same as foo/descendant-or-self::bar.
 
 
 
-Advanced XPATH functions
-
+#Advanced XPATH functions
+https://examples.javacodegeeks.com/core-java/xml/xpath/xpath-substring-example/
 string functions
 string(XPATH): string value of first match to XPATH in document order.
 substring-before(string, pattern): returns the substring of string before the pattern appears.
