@@ -1,3 +1,5 @@
+https://docs.oracle.com/javase/tutorial/jaxp/xslt/xpath.html
+
 #xpath match
 xpath=//th[contains(text(),'Wed') and contains(text(),'6')]
 #following
