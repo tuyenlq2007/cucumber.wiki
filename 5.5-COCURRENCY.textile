@@ -1,0 +1,20 @@
+COCURRENCY
+
+	#new thread
+	#thr = Thread.new { puts "Whats the big deal" }
+	#thread without join
+	# threads = []
+	# threads << Thread.new { puts "Whats the big deal" }
+	# threads << Thread.new { 3.times { puts "Threads are fun!" } }
+	#thread with join and get thread status
+	threads = []
+	threads << Thread.new { puts "Whats the big deal" }
+	threads << Thread.new { 3.times { puts "Threads are fun!" } }
+	threads.each { |thr| p thr.status }
+	threads.each { |thr| thr.join }
+	threads.each { |thr| p thr.status }
+	#multithread
+	#http://www.tutorialspoint.com/ruby/ruby_multithreading.htm
+	
+	############
+	puts "####new######"
