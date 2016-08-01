@@ -43,6 +43,10 @@ ary.each do |i|
    puts i
 end
 
+Enumerable 
+	p %w(rhea kea flea).sort          #=> ["flea", "kea", "rhea"]
+	p (1..10).sort { |a, b| b <=> a }  #=> [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+	p ["a", "c", "b"].sort
 
 Struct
 ##Struct#######
@@ -65,4 +69,3 @@ Ranges
 	
 Set
 Rinda (for Tuples)
-Enumerable 
