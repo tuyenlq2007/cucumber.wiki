@@ -1,0 +1,68 @@
+COLLECTION
+
+Hashes
+#create hash as symbol
+	h = {a: a, b: b}
+	p h[:a]
+	#another hash
+	a = {1=>"abc"}
+	a[1]="cdf"
+	a[2]='dfg'
+	p a[1],a[2]
+	# class Properties
+	# def load_properties(properties_filename)
+    # properties = {}
+    # File.open(properties_filename, 'r') do |properties_file|
+      # properties_file.read.each_line do |line|
+        # line.strip!
+        # #if (line.include?'=>')
+          # properties[:GoogleWebText] = (line.split('=>'))[1]
+		  # puts line
+        # #end
+      # end      
+    # end
+    # return properties
+  # end
+# end
+	
+#mpro = Properties.new()	
+#hash = mpro.load_properties('C:\Ruby22-x64\cucumbertest\suit1\features\step_definitions\repository.properties')
+#puts hash[:GoogleWebText]
+
+
+h = {:new => "old"}
+x='new'
+puts h[x.to_sym]
+
+
+Arrays
+######array###########
+ary = [  "fred", 10, 3.14, "This is a string", "last element", ]
+ary<<10
+ary.each do |i|
+   puts i
+end
+
+
+Struct
+##Struct#######
+	customer = Struct.new(:name, :address, :zip)
+	joe = customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
+
+	joe["name"] = "Luke"
+	joe[:zip]   = "90210"
+
+	p joe.name   #=> "Luke"
+	p joe.zip    #=> "90210"
+	p joe[:zip]    #=> "90210"
+	
+OpenStruct
+Ranges
+
+	#Range
+	a = (-5..-1).to_a 
+	p a
+	
+Set
+Rinda (for Tuples)
+Enumerable 
