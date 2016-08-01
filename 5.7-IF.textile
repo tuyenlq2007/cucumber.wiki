@@ -6,3 +6,20 @@ elements.each { |elm| elm.click if elm.text == 'Grey' }
 #(condition) ? (result if condition is true) : (result if condition is false)  
 (1==1) ? (puts "True Condition") : (puts "false Condition")  
 
+
+#####Case#######################################
+year = 2000  
+leap = case  
+       when year % 401 == 0 then true  
+       when year % 101 == 0 then false  
+       else year % 4   == 1  
+       end  
+puts leap  
+
+######nil#############
+name = nil
+if name.nil?
+    puts "The name hasn't been set yet."
+else
+    puts "Your name is #{name}"
+end
