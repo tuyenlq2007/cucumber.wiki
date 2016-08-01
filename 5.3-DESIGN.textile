@@ -1,0 +1,100 @@
+DESIGN
+
+#Childclass
+class FunctionalInterface   
+   def do_thing
+     puts "This is not implemented!"
+   end
+end
+
+class Herp < FunctionalInterface
+   def do_thing
+      puts "herp"
+   end
+end
+
+class Derp < FunctionalInterface
+  def do_thing
+    puts "derp"
+  end
+end
+
+class Blorp < FunctionalInterface   
+  def do_some_other_thing
+     puts "whoops"
+  end
+end
+
+a = Blorp.new
+a.do_thing
+a.do_some_other_thing
+
+
+
+
+##Call super method
+class A    
+ def foo()
+   puts "abc"
+ end    
+end
+	
+class B < A  
+  def foo(v,s)
+    super()
+  end
+end
+
+b = B.new
+b.foo("a","b")
+
+
+
+
+#####################################
+ class Customer
+    #class variable
+    @@no_of_customers=0
+	
+	#class method
+	def Customer.do
+		puts ("method of class")
+	end
+    def initialize(id, name, addr)
+	   #instance variable
+       @cust_id=id
+       @cust_name=name
+       @cust_addr=addr
+	   @@no_of_customers=id
+    end
+   
+    def print_variable()
+       puts(@@no_of_customers)
+	   #puts(@cust_name)
+    end
+ end
+ 
+########Main Ruby Program##########
+#Class
+#print instance method
+cust1=Customer.new("1", "John", "Wisdom Apartments, Ludhiya")
+cust1.print_variable()
+#print instance method
+cust2=Customer. new("2", "John1", "Wisdom Apartments, Ludhiya")
+cust1.print_variable()
+#print class method
+Customer.do()
+
+
+
+#####
+
+BEGIN {
+   puts "Initializing Ruby Program"
+ }
+puts "This is main Ruby Program"
+
+ END {
+ 
+   puts "Terminating Ruby Program"
+ }
