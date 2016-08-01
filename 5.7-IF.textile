@@ -1,3 +1,8 @@
 p 1 if 1==1
 elements.each { |elm| elm.click if elm.text == 'Grey' }
 
+
+#######Condition ?##############################
+#(condition) ? (result if condition is true) : (result if condition is false)  
+(1==1) ? (puts "True Condition") : (puts "false Condition")  
+
