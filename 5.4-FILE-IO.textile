@@ -1,0 +1,19 @@
+FILE IO
+
+	####open and read file#########
+	puts open('rb.txt',mode="r").read
+	
+	###open and write#######
+	f = File.new("rb.txt", "w")
+	f.truncate(0)
+	f.write("1234567890")     #=> 10
+	f.close              
+	puts open('rb.txt',mode="r").read
+	
+	###write################################
+	File.open("rb.txt", 'w') {|f| f.write("1234567890") }
+	####write at position###########
+	IO.write("rb.txt", "0123456789", 20)
+	####write at end###########
+	File.open("rb.txt", 'a') {|f| f.write("1234567890") }
+	
