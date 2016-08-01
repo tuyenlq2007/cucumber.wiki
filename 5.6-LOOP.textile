@@ -1,0 +1,30 @@
+##########for#################
+for i in 0..4
+  puts i
+end
+
+
+#####loop#############
+var=2
+2.times do |x| 
+ puts x
+ puts x=x*var
+end  
+
+###each#######
+ary = [  "fred", 10, 3.14, "This is a string", "last element", ]
+ary<<10
+ary.each do |i|
+   puts i
+end
+
+###while####
+
+$i = 0
+$num = 5
+
+while $i < $num  do
+   puts("Inside the loop i = #$i" )
+   $i +=1
+end
+
