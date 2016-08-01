@@ -74,6 +74,7 @@ b.foo("a","b")
     end
  end
  
+
 ########Main Ruby Program##########
 #Class
 #print instance method
@@ -98,3 +99,17 @@ puts "This is main Ruby Program"
  
    puts "Terminating Ruby Program"
  }
+
+
+############
+
+
+####ruby access module and class#########
+module SomeModule
+    module InnerModule
+        class MyClass
+            CONSTANT = ":: access module and class"
+        end
+    end
+end
+puts SomeModule::InnerModule::MyClass::CONSTANT
