@@ -1,17 +1,6 @@
 SYNTAX & ASSIGNMENT
 
-##########for#################
-for i in 0..4
-  puts i
-end
 
-
-#####loop#############
-var=2
-2.times do |x| 
- puts x
- puts x=x*var
-end  
 #puts x #=>undefined local variable or method `x' for main:Object (NameError)
 
 puts :steve
