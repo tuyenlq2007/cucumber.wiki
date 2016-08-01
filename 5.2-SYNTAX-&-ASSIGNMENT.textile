@@ -1,0 +1,123 @@
+SYNTAX & ASSIGNMENT
+
+##########for#################
+for i in 0..4
+  puts i
+end
+
+
+#####loop#############
+var=2
+2.times do |x| 
+ puts x
+ puts x=x*var
+end  
+#puts x #=>undefined local variable or method `x' for main:Object (NameError)
+
+puts :steve
+puts :steve.to_s
+puts :steve.class
+
+
+
+
+### ampersand (&)####
+def contrived ( a , & f )
+   # the block can be accessed through f
+   f . call ( a )
+  
+   # but yield also works !
+   yield ( a )
+end
+
+# this works
+contrived ( 25 ) { | x | puts x }
+
+#####Proc####
+
+def foo ( a , b )
+   a.call ( b )
+end
+
+putser = Proc . new { | x | puts x }
+foo(putser, 34)
+
+putser = lambda{ | x | puts x }
+foo(putser, 34)
+
+
+#####yield Statement#######
+def test
+   yield
+end
+test {puts "You are in the block"}
+
+##############
+puts 1&&2
+
+####verify#############
+puts defined? test
+
+
+####ruby access module and class#########
+module SomeModule
+    module InnerModule
+        class MyClass
+            CONSTANT = ":: access module and class"
+        end
+    end
+end
+puts SomeModule::InnerModule::MyClass::CONSTANT
+
+###Escape Characters:#########
+puts "\a"
+
+###String###########
+puts "123new789".chop!
+
+
+
+
+	##Regular match
+	if not /abc/.match("abc")
+		puts "no"
+	end
+	
+	
+	puts /y/.match('haystack')
+	
+	
+	
+	##Assignment Methods
+	class C
+		attr_accessor :value
+		def printout
+			puts @value
+		end
+	end
+	
+	c = C.new
+	c.value = 42
+	c.printout
+	
+	
+	
+	
+	###Multi assignment
+	a, b = 1, 2, 3
+	p a: a, b: b
+	
+	###Abbreviated assignment
+	a, b = 1, 2
+	p a, b	
+	p a: 2, b: 3
+	#create hash as symbol
+	h = {a: a, b: b}
+	p h[:a]
+	#another hash
+	a = {1=>"abc"}
+	a[1]="cdf"
+	a[2]='dfg'
+	p a[1],a[2]
+	####
+	
