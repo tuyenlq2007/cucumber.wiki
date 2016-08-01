@@ -1,0 +1,43 @@
+
+###string#######
+a = 'hello '  
+a<<'world'
+puts a
+
+
+=begin  
+  Conversions  
+  .to_i, .to_f, .to_s  
+=end  
+var1 = 5
+var2 = '2'  
+puts var1 + var2.to_i 
+
+
+
+#puts "blahblahblahSTARTfoofoofooENDwowowowowo".string_between_markers("START", "END")
+#class String
+#  def string_between_markers marker1, marker2
+#    self[/#{Regexp.escape(marker1)}(.*?)#{Regexp.escape(marker2)}/m, 1]
+#  end
+#end
+
+
+#input_string = "blahblahblahSTARTfoofoofooENDwowowowowo"
+#str1_markerstring = "START"
+#str2_markerstring = "END"
+#str1_markerstring = "a"
+#str2_markerstring = "o"
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/]
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/,1]
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/,1]
+
+
+##Regular match
+	if not /abc/.match("abc")
+		puts "no"
+	end
+	
+	
+	puts /y/.match('haystack')
+	
