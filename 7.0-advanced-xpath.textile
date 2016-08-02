@@ -78,3 +78,8 @@ xpath=//td[string-length(text())<4]
 #substring-after
 #<td role="gridcell" style="background-color: transparent;">VP, Engineering</td>
 xpath=//td[substring-after(text(),'VP, ')='Engineering']
+
+
+#how can we find elements using xpath without tag name?
+*[contains
+xpath=//div[3]/div[2]/div/div/h4[2]/following::*[contains(@class,'k-widget k-dropdown k-header')]
