@@ -1,0 +1,139 @@
+#---fruit_aoo.rb
+# Excerpted from "The Cucumber Book",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material, 
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose. 
+# Visit http://www.pragmaticprogrammer.com/titles/hwcuc for more book information.
+#---
+require 'sinatra'
+require 'json'
+
+class FruitApp < Sinatra::Base
+  set :data do
+    JSON.parse(File.read('fruits.json'))
+  end
+
+  get '/fruits' do
+    content_type :json
+    #FruitApp.data.to_json
+	[{"name"=>"banana", “color”=>"yellow"}, {"name"=>"strawberry", “color”=>"red"}].to_json
+  end
+end
+
+
+#config.ru
+require File.dirname(__FILE__) + '/fruit_app'
+run FruitApp
+
+
+#fruits.json
+[{"name":"banana","color":"yellow"},{"name":"strawberry","color":"red"}]
+
+#Gemfile
+source 'http://rubygems.org'
+
+gem 'sinatra', '1.3.2'
+gem 'json', '1.7.3'
+
+group :test do
+  gem 'cucumber', '1.2.1'
+  gem 'rspec', '2.11.0'
+  gem 'httparty', '0.8.3'
+  gem 'childprocess', '0.3.4'
+end
+
+
+
+#####CUCUMBER#################################
+#---rnv.rb
+# Excerpted from "The Cucumber Book",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material, 
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose. 
+# Visit http://www.pragmaticprogrammer.com/titles/hwcuc for more book information.
+#---
+require 'childprocess'
+require 'timeout'
+require 'httparty'
+
+server = ChildProcess.build("C:\\Ruby23-x64\\bin\\rackup.bat", "--port", "9999")
+server.start
+Timeout.timeout(3) do
+  loop do
+    begin
+      HTTParty.get('http://localhost:9999')
+      break
+    rescue Errno::ECONNREFUSED => try_again
+      sleep 0.1
+    end
+  end
+end
+
+at_exit do
+  server.stop
+end
+
+
+
+
+
+#---fruit_list.feature
+
+Feature: Fruit list
+  In order to make a great smoothie
+  I need some fruit.
+  
+  Scenario: List fruit
+    # Given the system knows about the following fruit:
+      # | name       | color  |
+      # | banana     | yellow |
+      # | strawberry | red    |
+    When the client requests GET /fruits
+    Then the response should be JSON:
+      """
+      [
+        {"name": "banana", "color": "yellow"},
+        {"name": "strawberry", "color": "red"}
+      ]
+      """
+
+
+
+
+#---rest_steps.rb
+# Excerpted from "The Cucumber Book",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material, 
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose. 
+# Visit http://www.pragmaticprogrammer.com/titles/hwcuc for more book information.
+#---
+require 'httparty'
+When /^the client requests GET (.*)$/ do |path|
+  @last_response = HTTParty.get('http://localhost:9999' + path)
+end
+Then /^the response should be JSON:$/ do |json|
+  JSON.parse(@last_response.body).should == JSON.parse(json)
+end
+
+
+
+
+#---fruit_steps.rb
+# Excerpted from "The Cucumber Book",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material, 
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose. 
+# Visit http://www.pragmaticprogrammer.com/titles/hwcuc for more book information.
+#---
+Given /^the system knows about the following fruit:$/ do |fruits|
+  File.open('fruits.json', 'w') do |io|
+    io.write(fruits.hashes.to_json)
+  end
+end
+
+
+
