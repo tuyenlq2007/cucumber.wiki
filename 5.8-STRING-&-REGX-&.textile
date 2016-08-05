@@ -1,0 +1,68 @@
+
+###string#######
+a = 'hello '  
+a<<'world'
+puts a
+
+
+=begin  
+  Conversions  
+  .to_i, .to_f, .to_s  
+=end  
+var1 = 5
+var2 = '2'  
+puts var1 + var2.to_i 
+
+
+
+#puts "blahblahblahSTARTfoofoofooENDwowowowowo".string_between_markers("START", "END")
+#class String
+#  def string_between_markers marker1, marker2
+#    self[/#{Regexp.escape(marker1)}(.*?)#{Regexp.escape(marker2)}/m, 1]
+#  end
+#end
+
+
+#input_string = "blahblahblahSTARTfoofoofooENDwowowowowo"
+#str1_markerstring = "START"
+#str2_markerstring = "END"
+#str1_markerstring = "a"
+#str2_markerstring = "o"
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/]
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/,1]
+#puts input_string[/#{str1_markerstring}(.*?)#{str2_markerstring}/,1]
+
+
+##Regular match
+	if not /abc/.match("abc")
+		puts "no"
+	end
+	
+	
+	puts /y/.match('haystack')
+
+
+#####Literals#######
+
+The % Notation[edit]
+There is also a Perl-inspired way to quote strings: by using % (percent character) and specifying a delimiting character, for example:
+
+%{78% of statistics are "made up" on the spot}
+=> "78% of statistics are \"made up\" on the spot"
+Any single non-alpha-numeric character can be used as the delimiter, %[including these], %?or these?, %~or even these things~. By using this notation, the usual string delimiters " and ' can appear in the string unescaped, but of course the new delimiter you've chosen does need to be escaped. However, if you use %(parentheses), %[square brackets], %{curly brackets} or %<pointy brackets> as delimiters then those same delimiters can appear unescaped in the string as long as they are in balanced pairs:
+
+%(string (syntax) is pretty flexible)
+=> "string (syntax) is pretty flexible"
+A modifier character can appear after the %, as in %q[], %Q[], %x[] - these determine how the string is interpolated and what type of object is produced:
+
+Modifier	Meaning
+%q[ ]	Non-interpolated String (except for \\ \[ and \])
+%Q[ ]	Interpolated String (default)
+%r[ ]	Interpolated Regexp (flags can appear after the closing delimiter)
+%i[ ]	Non-interpolated Array of symbols, separated by whitespace (after Ruby 2.0)
+%I[ ]	Interpolated Array of symbols, separated by whitespace (after Ruby 2.0)
+%w[ ]	Non-interpolated Array of words, separated by whitespace
+%W[ ]	Interpolated Array of words, separated by whitespace
+%x[ ]	Interpolated shell command
+%s[ ]	Non-interpolated symbol
+	
