@@ -1,3 +1,9 @@
+#install
+gem install rack
+gem install rack-test
+
+
+
 #Gemfile
 source 'http://rubygems.org'
 
