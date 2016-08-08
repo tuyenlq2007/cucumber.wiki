@@ -14,6 +14,14 @@ http://www.hidroh.com/2015/03/08/test-external-api-like-boss-cucumber/
 http://testrepo.com/blog/2014/09/29/testing-third-party-web-services-with-ruby/
 
 
+Free Test Online Webservice
+
+https://developer.spotify.com/web-api/console/post-playlist-tracks/#complete
+
+http://www.groupkt.com/post/f2129b88/free-restful-web-services-to-consume-and-test.htm
+
+http://www.posttestserver.com/
+
 ###Run#################################################
 Out-of-Process Testing of Any REST API
 
