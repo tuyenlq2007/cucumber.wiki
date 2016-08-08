@@ -1,5 +1,20 @@
+4 Ways to Parse a JSON API with Ruby
+
+https://www.twilio.com/blog/2015/10/4-ways-to-parse-a-json-api-with-ruby.html
 
 
+#########################################################
+rest-client
+
+###########################################
+http://www.hidroh.com/2015/03/08/test-external-api-like-boss-cucumber/
+
+
+############################################
+http://testrepo.com/blog/2014/09/29/testing-third-party-web-services-with-ruby/
+
+
+###Run#################################################
 Out-of-Process Testing of Any REST API
 
 Fix SSL_connect returned=1 errno=0 state=SSLv3 read server certificate B: certificate verify failed (OpenSSL::SSL::SSLError)
@@ -71,15 +86,7 @@ cucumber --format html --out reports.html
 
 
 
-#########################################################
-rest-client
 
-###########################################
-http://www.hidroh.com/2015/03/08/test-external-api-like-boss-cucumber/
-
-
-############################################
-http://testrepo.com/blog/2014/09/29/testing-third-party-web-services-with-ruby/
 
 
 
