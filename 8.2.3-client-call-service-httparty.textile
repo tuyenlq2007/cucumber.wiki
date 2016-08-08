@@ -1,0 +1,18 @@
+#http://blog.teamtreehouse.com/its-time-to-httparty
+
+
+require 'httparty'
+
+
+response = HTTParty.post("http://rubygems.org/api/v1/gems/httparty/owners",
+    :query => { :email => "alan+thinkvitamin@carsonified.com" })
+
+puts response.body
+
+
+
+response = HTTParty.post("http://rubygems.org/api/v1/gems/httparty/owners",
+    :query => { :email => "alan+thinkvitamin@carsonified.com" },
+    :headers => { "Authorization" => "THISISMYAPIKEYNOREALLY"})
+	
+puts response.body
