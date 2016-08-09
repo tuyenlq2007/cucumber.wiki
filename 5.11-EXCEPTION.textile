@@ -1,1 +1,8 @@
-A
+ begin
+ execution = true
+ #element = driver.find_element(:css, "#main1 div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header span.k-dropdown-wrap.k-state-default") 
+ rescue Exception => e
+	execution = false
+	raise e
+ ensure puts execution
+ end
