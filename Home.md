@@ -146,3 +146,6 @@ gem install au3
 
 http://www.rubydoc.info/gems/au3/0.1.2/AutoItX3/Window
 
+#RESPECT Expectation
+
+https://github.com/rspec/rspec-expectations
