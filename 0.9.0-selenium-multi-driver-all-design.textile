@@ -533,6 +533,25 @@ class SeleniumAPI
 		end
 	end
 
+#wait for Click enable
+def waitAndClick(i,name,iTimeOut)
+        driver = @cust.getdriver(i)
+	counter = 1
+	while counter < iTimeOut
+		begin
+			e = nil
+			element = @loca.convertLocator(driver, @hash[name.to_sym])
+			element.click
+			rescue Exception => e
+				puts counter	
+				puts e					
+		end
+		(break)if e.nil?			
+		sleep(1)		
+		counter = counter + 1
+	end
+end
+
 	#waitforAttribute(element,'data-field','OrderID')
 	def waitforAttribute(i,name, attr, expected)	
 		driver = @cust.getdriver(i)
