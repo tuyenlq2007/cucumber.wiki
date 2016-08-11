@@ -1,3 +1,7 @@
+#Requirement for Design Framework
+
+http://www.oracle.com/technetwork/articles/entarch/shrivastava-automated-frameworks-1692936.html
+
 #Action Builder
 
 http://www.rubydoc.info/gems/selenium-webdriver/2.2.0/Selenium/WebDriver/ActionBuilder
