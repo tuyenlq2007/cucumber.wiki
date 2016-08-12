@@ -1,1 +1,50 @@
-A
+
+module SomeModule
+	module InnerModule
+		class MyClass
+			#Class constant/class variable
+			CONSTANT = ":: access module and class"
+			@@class_variable = "b"
+			#Class method
+			def MyClass.x(y)
+				return y
+			end
+			#instance
+			def initialize(name)							
+				## instance name
+				@name = name
+				@@class_variable = name
+			end		
+
+			def get_name ()
+				return @name
+			end
+		  
+			def get_class_variable ()
+				return @@class_variable
+			end
+		end
+		
+		class Employee < MyClass
+		  def initialize(name, salary)
+			## ?? hmm what is this strange magic?
+			super(name)
+			## ??
+			@salary = salary
+		  end
+		  
+		  def get_salary ()
+			return @salary
+		  end  
+		end
+	end
+end
+#access class
+puts SomeModule::InnerModule::MyClass::CONSTANT
+puts SomeModule::InnerModule::MyClass::x(1)
+
+#access instance
+employee = SomeModule::InnerModule::Employee.new("Tuyen", "100")
+puts employee.get_salary
+puts employee.get_name
+puts employee.get_class_variable
