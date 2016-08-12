@@ -1,5 +1,6 @@
 SYNTAX & ASSIGNMENT
 
+http://learnrubythehardway.org/book/ex37.html
 
 #puts x #=>undefined local variable or method `x' for main:Object (NameError)
 
