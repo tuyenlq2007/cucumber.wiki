@@ -6,6 +6,11 @@ The nature of web apps is such that we cannot cover everything with unit tests, 
 
 In this blog post, I’d like to list some tips and tricks from the trenches that could help you save some time and make your UI tests a bit more reliable and robust. I’m going to use the .NET (C#) WebDriver API for my examples, but the same API calls should be easily applicable / translated to any other platform. 
 
+0. Using @FindAll({@FindBy(how=How.ID, using=”username”),
+	@FindBy(className=”username-field”)})
+
+If can't find element by first locator, executor will find with next locator => Need provide many locators for 1 element
+
 1. Using waits
 In a rich web app things usually happen asynchronously, that’s how a Hi-Fi UI functions - it’s not just about animations, but also about the dynamic nature of your screens – whenever you move your mouse, click on inputs, and perform drag and drop interactions, there is always some js code that is being executed, and in a lot of cases remote XHR requests are made, and the page uses setTimeout/setInterval/requestAnimationFrame in order to update the DOM.
 
