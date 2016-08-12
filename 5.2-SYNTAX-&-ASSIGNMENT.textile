@@ -58,6 +58,19 @@ module SomeModule
 end
 puts SomeModule::InnerModule::MyClass::CONSTANT
 
+module SomeModule
+	module InnerModule
+		class MyClass
+			CONSTANT = ":: access module and class"
+			def MyClass.x(y)
+				puts y
+			end
+		end
+	end
+end
+puts SomeModule::InnerModule::MyClass::CONSTANT
+SomeModule::InnerModule::MyClass::x(1)
+
 ###Escape Characters:#########
 puts "\a"
 
