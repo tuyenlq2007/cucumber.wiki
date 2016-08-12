@@ -1,3 +1,16 @@
+
+Use &&/|| for boolean expressions, and/or for control flow. (Rule of thumb: If you have to use outer parentheses, you are using the wrong operators.)
+&&	Logical `and'
+||	Logical `or'
+not	Logical negation
+or and	Logical composition
+
+puts (1==1) and (1==2)	#	=> true
+puts ((1==1) and (1==2))#	=> false
+puts (1==1) && (1==2)	#	=> false
+puts ((1==1) && (1==2))	#	=? false
+
+###########################################
 p 1 if 1==1
 elements.each { |elm| elm.click if elm.text == 'Grey' }
 
