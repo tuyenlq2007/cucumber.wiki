@@ -127,8 +127,14 @@ https://github.com/cucumber/gherkin
 
 #Ruby
 
+	+Basic
+http://learnrubythehardway.org/book/
+	+Advance
+http://ruby-doc.com/docs/ProgrammingRuby/
+http://www.rubyist.net/~slagell/ruby/
+	+Class
 http://ruby-doc.org/core-2.2.0/doc/syntax/assignment_rdoc.html
-
+	+Other
 https://en.wikibooks.org/wiki/Ruby_Programming/Syntax/Operators
 
 http://ruby-doc.org/core-2.1.2/File.html
