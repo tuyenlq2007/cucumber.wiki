@@ -1,0 +1,15 @@
+http://testdetective.com/top-5-traps-of-test-automation/
+
+http://www.oracle.com/technetwork/articles/entarch/shrivastava-automated-frameworks-1692936.html
+
+#Wait & React
+Add reliable wait for any transitions, async procedures, data loading and any other cases where you want to assert something after a change of app state
+
+#test isolation:
+
+If your application requires users to log in, create several user accounts that are reserved for just your tests, and provide a locking mechanism to ensure that only one test at a time is using a particular user account.
+
+Isolate resources as much as makes sense. Set up data within the tests
+
+Don't rely on external services that your team don't control. This may be easier said than done, because of the risk of blowing out build times and the difficulty of setting up an environment that models reality closely enough to make the tests worthwhile. Sometimes it makes sense to start servers in-process, using something like Jetty in the Java world, or webrick in Ruby.
+
