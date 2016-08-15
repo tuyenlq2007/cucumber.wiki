@@ -80,6 +80,5 @@ def setwebtext(i,name, value)
 				raise e
 			end			
 			
-			sleep(1)		
-			counter = counter + 1
+			sleep(1)					
 		end
