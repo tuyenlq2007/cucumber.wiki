@@ -53,18 +53,21 @@ end
 		end
 	end
 	
-	def setwebtext(i,name, value)	
+	
+#handle repeat, retry, last raise error
+
+def setwebtext(i,name, value)	
 		driver = @cust.getdriver(i)
 		iTimeOut = 5
 		counter = 1
-		while counter < iTimeOut
+		(1..iTimeOut).each do |counter|
 			begin
 				e = nil
 				element = @loca.convertLocator(driver, @hash[name.to_sym])
 				element.send_keys value
 				rescue Exception => e
 			end
-			#try other pre-action
+			#try action
 			if counter == 3
 				#call outer action
 				yield
@@ -80,13 +83,3 @@ end
 			sleep(1)		
 			counter = counter + 1
 		end
-
-		
-		# driver = @cust.getdriver(i)
-		# begin		
-			# element = @loca.convertLocator(driver, @hash[name.to_sym])
-			# element.send_keys value
-			# rescue Exception => e			
-				# raise e
-		# end	 
-	end
