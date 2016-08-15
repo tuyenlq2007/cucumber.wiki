@@ -1,0 +1,18 @@
+
+i=1
+if (0..2).include?(i)
+	p "Yes"
+end
+
+
+#######
+
+case 79
+when 1..50   then   print "low\n"
+when 51..75  then   print "medium\n"
+when 76..100 then   print "high\n"
+end
+
+(10..15).each do |n|
+   print n, ' '
+end
