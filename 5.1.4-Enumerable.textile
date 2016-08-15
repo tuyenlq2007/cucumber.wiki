@@ -1,4 +1,5 @@
 e =  [ 1, 2, 3, 4, 5 ].each
+array_enum = [ 1, 2, 3, 4, 5 ]
 p e
 
 p e.find_index(1)
@@ -21,3 +22,5 @@ p e.next
 p e.first
 
 p e.find_index(3)
+
+p array_enum .find_index(3)
