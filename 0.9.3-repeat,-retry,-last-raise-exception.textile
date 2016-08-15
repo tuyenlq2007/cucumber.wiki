@@ -64,7 +64,7 @@ end
 				element.send_keys value
 				rescue Exception => e
 			end
-			#try action
+			#try other pre-action
 			if counter == 3
 				#call outer action
 				yield
