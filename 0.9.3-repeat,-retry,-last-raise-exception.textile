@@ -1,0 +1,92 @@
+##########################################################################################################################
+													#bank_sel_compound.feature
+##########################################################################################################################
+#encoding: utf-8
+
+Feature: bank_sel_compound
+
+Scenario: Keyword driven
+	Given browser 1 navigate_to "https://www.google.com/ncr"
+	When browser 1 setWebtext "GoogleWebText" value "100"	
+	#And browser 1 waitforAttribute "GoogleWebText" attribute "name" value "q"
+	And browser 1 submit "GoogleWebText"
+	And browser 1 waitforPage "100"	
+	When wait 3
+
+##########################################################################################################################
+													#bank_sel_compound.properties
+##########################################################################################################################
+GoogleWebText=>name==q1
+
+
+##########################################################################################################################
+													#bank_steps.rb
+##########################################################################################################################
+
+
+Given /^browser (\d+) navigate_to "(.*?)"$/ do |driver, url|
+	$sel.navigate_to(driver.to_i, url)
+end
+
+
+When /^browser (\d+) setWebtext "(.*?)" value "(.*?)"$/ do |driver, objectname, value|	
+	$sel.setwebtext(driver.to_i, objectname, value){$sel.notverify_navigate_to(driver.to_i, "https://www.google.com.vn")}
+end
+
+
+##########################################################################################################################
+													#env.rb
+##########################################################################################################################
+
+
+	def navigate_to(i,url)
+		driver = @cust.getdriver(i)
+		driver.navigate.to url
+	end
+	
+	def notverify_navigate_to(i,url)
+		driver = @cust.getdriver(i)
+		begin
+			driver.navigate.to url
+		rescue Exception => e
+			puts e
+		end
+	end
+	
+	def setwebtext(i,name, value)	
+		driver = @cust.getdriver(i)
+		iTimeOut = 5
+		counter = 1
+		while counter < iTimeOut
+			begin
+				e = nil
+				element = @loca.convertLocator(driver, @hash[name.to_sym])
+				element.send_keys value
+				rescue Exception => e
+			end
+			#try action
+			if counter == 3
+				#call outer action
+				yield
+			end
+			
+			#final action
+			if e.nil?		
+				break
+			elsif counter >= iTimeOut - 1
+				raise e
+			end			
+			
+			sleep(1)		
+			counter = counter + 1
+		end
+
+		
+		# driver = @cust.getdriver(i)
+		# begin		
+			# element = @loca.convertLocator(driver, @hash[name.to_sym])
+			# element.send_keys value
+			# rescue Exception => e			
+				# raise e
+		# end	 
+	end
