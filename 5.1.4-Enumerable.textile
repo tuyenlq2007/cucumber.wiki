@@ -1,0 +1,23 @@
+e =  [ 1, 2, 3, 4, 5 ].each
+p e
+
+p e.find_index(1)
+
+
+p e.size  # Return the number of items in the enumerator
+
+p e.next  # Return the next item and move the internal position forward
+
+p e.next
+
+p e.peek  # Return the next item without moving the internal position
+
+p e.next
+
+p e.rewind  # Set the internal position to the first item
+
+p e.next
+
+p e.first
+
+p e.find_index(3)
