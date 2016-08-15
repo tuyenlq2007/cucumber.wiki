@@ -6,7 +6,7 @@
 Feature: bank_sel_compound
 
 Scenario: Keyword driven
-	Given browser 1 navigate_to "https://www.google.com/ncr"
+	Given browser 1 navigate_to "https://www.yahoo.com"
 	When browser 1 setWebtext "GoogleWebText" value "100"	
 	#And browser 1 waitforAttribute "GoogleWebText" attribute "name" value "q"
 	And browser 1 submit "GoogleWebText"
@@ -16,7 +16,7 @@ Scenario: Keyword driven
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
-GoogleWebText=>name==q1
+GoogleWebText=>name==q
 
 
 ##########################################################################################################################
@@ -30,7 +30,7 @@ end
 
 
 When /^browser (\d+) setWebtext "(.*?)" value "(.*?)"$/ do |driver, objectname, value|	
-	$sel.setwebtext(driver.to_i, objectname, value){$sel.notverify_navigate_to(driver.to_i, "https://www.google.com.vn")}
+	$sel.setwebtext(driver.to_i, objectname, value){$sel.notverify_navigate_to(driver.to_i, "https://www.google.com/ncr")}
 end
 
 
