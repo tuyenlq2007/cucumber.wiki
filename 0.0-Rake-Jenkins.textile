@@ -87,3 +87,7 @@ Find the Rake...
 Tasks	: features
 
 Rake working directory : C:\Ruby23-x64
+
+8) Master & Slave
+
+http://www.thecrumb.com/2014/10/10/jenkins-master-slave-setup/
