@@ -1,0 +1,7 @@
+#Jenkins
+
+Execute Windows Batch Command
+
+cd C:\Ruby22-x64\cucumbertest\suit1
+
+C:\Ruby22-x64\bin\cucumber.bat features/bank_sel_compound.feature --format html --out reports.html
