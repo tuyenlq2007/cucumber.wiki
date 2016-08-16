@@ -11,6 +11,15 @@ Cucumber::Rake::Task.new(:features) do |t|
   t.cucumber_opts = "features --format pretty"
 end
 
+1.1) Create html report
+
+require 'rubygems'
+require 'cucumber'
+require 'cucumber/rake/task'
+
+Cucumber::Rake::Task.new(:features) do |t|
+	t.cucumber_opts = "features --format html --out reports.html"
+end
 
 2) Run
 cucumber --init
