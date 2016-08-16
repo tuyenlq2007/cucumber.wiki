@@ -100,3 +100,21 @@ Rake working directory : C:\Ruby23-x64
 8) Master & Slave
 
 http://www.thecrumb.com/2014/10/10/jenkins-master-slave-setup/
+
+9) Cucumber report
+Install cucumber report plugin
+
+Rakefile.rb
+
+require 'rubygems'
+require 'cucumber'
+require 'cucumber/rake/task'
+
+Cucumber::Rake::Task.new(:features) do |t|
+	#t.cucumber_opts = "features --format pretty"
+	t.cucumber_opts = "features --format json --out C:\\Users\\tuyen.lq\\.jenkins\\workspace\\rakesample\\reports.json"
+end
+
+Post-build Actions: 
+Public Cucumber report
+Cucumber JSON report files: *.json
