@@ -32,6 +32,8 @@ C:\Ruby22-x64\cucumbertest\suit1
 
 C:\Ruby22-x64\cucumbertest\suit1\config
 
+cucumber.yml
+
 C:\Ruby22-x64\cucumbertest\suit1\features
 
 bank.feature
@@ -81,6 +83,7 @@ https://github.com/cucumber/cucumber/wiki/Cucumber-Backgrounder
 gem install parallel_tests
 
 #config report
+
 create C:\Ruby22-x64\cucumbertest\suit1\config\cucumber.yml
 Put cucumber.yml contents
 default: --format html --out report<%= ENV['TEST_ENV_NUMBER'] %>.html
