@@ -1,17 +1,15 @@
 cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt
 cucumber @rerun.txt --format html --out reports1.html
 
-
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
-GoogleWebText=>name==q1
+GoogleWebText=>name==q
 CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header			   
 CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
-
 
 ##########################################################################################################################
 													#bank_sel_compound.feature
@@ -48,7 +46,7 @@ Scenario: step call step with parameter
 Scenario: Keyword driven
 	Given use_webtool "selenium"
 	Given browser 1 open "firefox"
-	Given browser 1 navigate_to "https://www.yahoo.com"
+	Given browser 1 navigate_to "https://www.google.com/ncr"
 	When browser 1 setWebtext "GoogleWebText" value "100"	
 	#And browser 1 waitforAttribute "GoogleWebText" attribute "name" value "q"
 	And browser 1 submit "GoogleWebText"
@@ -77,7 +75,6 @@ Scenario: Get all Web table
 	  | 10250 | Hanari Carnes |65.83|
 	Then browser 1 close
 	
-
 
 
 
@@ -193,5 +190,501 @@ end
 When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
+
+
+##########################################################################################################################
+													#env.rb
+##########################################################################################################################
+
+####IMPLEMENTATION#######
+require "selenium-webdriver"
+require 'watir-webdriver'
+require 'singleton'
+
+#########################
+######Singleton instance###############
+class SeleniumDriver
+include Singleton    
+@@driver = Array.[](nil, nil)
+	def setdriver(i, sValue)	
+		#if @@driver.nil?
+			case sValue
+			 when "firefox" then @@driver[i] = Selenium::WebDriver.for :firefox	    
+			 when "chrome" then @@driver[i] = Selenium::WebDriver.for :chrome 		 
+			 else @@driver[i] = nil
+			end		
+		#end
+	end
+	def getdriver(i)	
+		#if @@driver.nil?
+		#	@@driver = Selenium::WebDriver.for :firefox			
+		#end
+		return @@driver[i]
+	end
+end
+
+###################Singleton List instance#################################
+class WatirDriver
+include Singleton    
+@@driver = Array.[](nil, nil)
+	def setdriver(i, sValue)	
+		#if @@driver.nil?
+			case sValue
+			 when "firefox" then @@driver[i] = Watir::Browser.new:firefox	    
+			 when "chrome" then @@driver[i] = Watir::Browser.new:chrome 		 
+			 else @@driver[i] = nil
+			end		
+		#end
+	end
+	def getdriver(i)	
+		#if @@driver.nil?
+		#	@@driver = Selenium::WebDriver.for :firefox			
+		#end
+		return @@driver[i]
+	end
+end
+
+
+#hash read properties
+class Properties
+	def load_properties(properties_filename)
+	properties =  {}
+    #properties =  Hash.new()
+    File.open(properties_filename, 'r') do |properties_file|
+      properties_file.read.each_line do |line|
+        line.strip!
+        if (line.include?'=>')
+          properties[(line.split('=>'))[0].to_sym] = (line.split('=>'))[1]
+        end
+      end      
+    end
+    return properties
+  end
+end
+
+
+
+##############WatirAPI#############################
+class WatirAPI
+
+	def initialize()
+		@cust=WatirDriver.instance		      
+		mpro = Properties.new()	
+		@hash = mpro.load_properties('./features/properties/watir.properties')		
+	end
+   
+	def open(i,browser)
+		@cust.setdriver(i, browser)
+	end
+	
+	def navigate_to(i,url)
+		@cust.getdriver(i).goto url
+	end
+	
+	def setwebtext(i,name, value)
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		@cust.getdriver(i).text_field(syml,locator).set(value)
+	end
+	
+	def clickbutton(i,name)
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		@cust.getdriver(i).button(syml,locator).click
+	end
+	
+	def clickspan(i, name)
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		@cust.getdriver(i).span(syml,locator).click
+	end
+	
+	def clickli(i,name)
+		#browser = Watir::Browser.new:firefox
+		#browser.goto "http://demos.telerik.com/kendo-ui/dropdownlist/index"
+		#browser.span(:class,"k-dropdown-wrap k-state-default").click
+		#browser.li(:text,"Grey").click
+		@cust.getdriver(i).li(:text,name).click
+	end
+	
+	def selectdropdownlistbyvalue(i,name, value)
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		@cust.getdriver(i).select_list(syml,locator)..select(value)
+	end
+	
+	def getwebtablecell(i,name, row, col)
+		#browser = Watir::Browser.new:firefox
+		#browser.goto "http://demos.telerik.com/kendo-ui/grid/filter-row"
+		#puts browser.table(:css => "#main div#exampleWrap div#example div#grid.k-grid.k-widget div.k-grid-content.k-auto-scrollable table").trs.collect{ |tr| tr[0].text }
+		#puts browser.table(:css => "#main div#exampleWrap div#example div#grid.k-grid.k-widget div.k-grid-content.k-auto-scrollable table").trs[1].tds[0].text
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		return @cust.getdriver(i).table(syml,locator).trs[row].tds[col].text
+	end	
+	
+	def getwebtable(i,name, irows, icols)
+		mproper = @hash[name.to_sym]
+		syml = (mproper.split('=='))[0].to_sym
+		locator = (mproper.split('=='))[1]
+		webtable = @cust.getdriver(i).table(syml,locator)
+		#puts browser.table(:css => "#main div#exampleWrap div#example div#grid.k-grid.k-widget div.k-grid-content.k-auto-scrollable table").text
+		table_hashers = []
+		for i in 0..irows
+			tablehash =  Hash.new()			
+			for j in 0..icols				
+				tablehash["#{j}"] = webtable[i][j].text			
+			end			
+			table_hashers <<tablehash
+		end
+		return table_hashers		
+	end	
+	
+	
+	def close(i)		
+		@cust.getdriver(i).close
+	end	
+end
+
+
+############SeleniumAPI##################################
+#convert locator
+class Locator
+	def convertLocator(driver, sValue)	
+		case (sValue.split('=='))[0]
+		 when "name" then return driver.find_element(:name, (sValue.split('=='))[1])	    		 
+		 when "css" then return driver.find_element(:css, (sValue.split('=='))[1])	    		 
+		 when "xpath" then return driver.find_element(:xpath, (sValue.split('=='))[1])	    		 
+		end	
+	end
+	
+	def convertLocators(driver, sValue)	
+		case (sValue.split('=='))[0]
+		 when "name" then return driver.find_elements(:name, (sValue.split('=='))[1])	    		 
+		 when "css" then return driver.find_elements(:css, (sValue.split('=='))[1])	    		 
+		 when "xpath" then return driver.find_elements(:xpath, (sValue.split('=='))[1])	    		 
+		end	
+	end
+	
+end
+
+###selenium API################
+class SeleniumAPI
+	def initialize(fileproperties)
+		@cust=SeleniumDriver.instance	      
+		mpro = Properties.new()	
+		#'./features/step_definitions/repository.properties'
+		@hash = mpro.load_properties(fileproperties)
+		@loca = Locator.new()
+	end
+   
+	def open(i,browser)
+		@cust.setdriver(i,browser)
+	end
+	
+	
+	def navigate_to(i,url)
+		driver = @cust.getdriver(i)
+		driver.navigate.to url
+	end
+	
+	def notverify_navigate_to(i,url)
+		driver = @cust.getdriver(i)
+		begin
+			driver.navigate.to url
+		rescue Exception => e
+			puts e
+		end
+	end
+	
+	def setwebtext(i,name, value)	
+		driver = @cust.getdriver(i)
+		# iTimeOut = 5
+		# counter = 1
+		# (1..iTimeOut).each do |counter|
+			# begin
+				# e = nil
+				element = @loca.convertLocator(driver, @hash[name.to_sym])
+				element.send_keys value
+				# rescue Exception => e
+			# end
+			# #try action
+			# if counter == 3
+				# #call outer action
+				# yield
+			# end
+			
+			# #final action
+			# if e.nil?		
+				# break
+			# elsif counter >= iTimeOut - 1
+				# raise e
+			# end			
+
+			# sleep(1)		
+		# end
+	end
+	
+	def submit(i,name)		
+		driver = @cust.getdriver(i)
+		element = @loca.convertLocator(driver, @hash[name.to_sym])
+		element.submit
+	end
+	
+	def close(i)		
+		@cust.getdriver(i).quit
+	end
+	
+	def waiforpage(i,expected)
+		driver = @cust.getdriver(i)
+		wait = Selenium::WebDriver::Wait.new(:timeout => 15)
+		/#{expected}/.match(driver.page_source)
+	end
+	
+	def clickelement(i,name)
+		driver = @cust.getdriver(i)
+		element = @loca.convertLocator(driver, @hash[name.to_sym])
+		element.click
+	end
+	
+	def selectdropdownlistbyvalue(i,name, value)
+		driver = @cust.getdriver(i)
+		elements = @loca.convertLocators(driver, @hash[name.to_sym])
+		begin
+			for i in 0..elements.size - 1			
+				elements.each { |elm| elm.click if elm.text == value }
+			end
+		#rescue me
+		rescue Exception => e
+			puts e
+		end	
+	end
+	
+	def getwebtablecell(i,name, row, col)
+		driver = @cust.getdriver(i)
+		ha = @hash[name.to_sym]
+		ha.sub! 'row', "#{row}"
+		ha.sub! 'col', "#{col}"
+		element = @loca.convertLocator(driver, ha)
+		return element.text
+	end	
+
+	
+	def getwebtable(i,name, irows, icols)	
+		driver = @cust.getdriver(i)	
+		table_hashers = []		
+		mytable = @loca.convertLocator(driver, @hash[name.to_sym])	
+		rows_table = mytable.find_elements(:tag_name,"tr")
+		#for i in 0..rows_table.size - 1
+		for i in 0..irows
+			tablehash =  Hash.new()
+			columns_row = rows_table[i].find_elements(:tag_name,"td")
+			#for j in 0..columns_row.size - 1		
+			for j in 0..icols				
+				tablehash["#{j}"] = columns_row[j].text			
+			end			
+			table_hashers <<tablehash
+		end
+		return table_hashers
+	end	
+	
+	
+		
+	#open_newwindowByjs(driver, "http://google.com")
+	def open_newwindowByjs(i,url)
+		driver = @cust.getdriver(i)
+		driver.execute_script("$(window.open('#{url}'))")
+	end
+
+	#open_newWindowInNewWindow(driver, "http://google.com")
+	def open_newWindowInNewWindow(i,url)
+		driver = @cust.getdriver(i)
+		driver.execute_script("$(window.open('#{url}', '_blank','width=1000,height=1000'))")
+	end
+	
+	#open_newwindowByAction(driver, "http://google.com")
+	def open_newwindowByAction(i,url)
+		driver = @cust.getdriver(i)
+		body_ele = driver.find_element(:tag_name,"body")
+		body_ele.click
+		driver.action.key_down(:control).send_keys("n").key_up(:control).perform
+		window_handles = driver.window_handles
+		driver.switch_to.window(window_handles.last)
+		driver.navigate.to(url)
+	end
+
+	#switchtoWindowByTitle(driver, "Filter row in Kendo UI Grid | Kendo UI Web Demo")
+	def switchtoWindowByTitle(i,title)	
+		driver = @cust.getdriver(i)
+		window_handles = driver.window_handles
+		driver.switch_to.window(window_handles.last)	
+		window_handles.each do |window_ele|
+			driver.switch_to.window(window_ele)
+			if driver.title.eql? title 
+				break
+			end
+		end
+	end
+
+	#wait for Click enable
+	def waitAndClick(i,name,iTimeOut)
+		driver = @cust.getdriver(i)
+		counter = 1
+		while counter < iTimeOut
+			begin
+				e = nil
+				element = @loca.convertLocator(driver, @hash[name.to_sym])
+				element.click
+				rescue Exception => e
+					puts counter
+			end
+			if e.nil?		
+				puts "pass"
+				break
+			elsif counter >= iTimeOut - 1
+				raise e
+			end
+			sleep(1)		
+			counter = counter + 1		
+		end
+	end
+ 
+	
+
+	#waitforAttribute(element,'data-field','OrderID')
+	def waitforAttribute(i,name, attr, expected)	
+		driver = @cust.getdriver(i)
+		wait = Selenium::WebDriver::Wait.new(:timeout => 15)
+		begin
+		element = @loca.convertLocator(driver, @hash[name.to_sym])
+		wait.until {/#{expected}/.match(element.attribute(attr))}
+		#rescue me
+		rescue Exception => e
+			puts e
+		end	
+	end
+
+	#waitforNotAttribute(element,'data-field','OrderID1')
+	def waitforNotAttribute(i,name, attr, expected)	
+		driver = @cust.getdriver(i)
+		wait = Selenium::WebDriver::Wait.new(:timeout => 15)
+		begin
+		element = @loca.convertLocator(driver, @hash[name.to_sym])
+		wait.until {not element.attribute(attr).eql? expected}
+		#rescue me
+		rescue Exception => e
+			puts e
+		end	
+	end
+
+
+end
+
+
+########Utilities###################################################################
+class String
+  #puts "blahblahblahSTARTfoofoofooENDwowowowowo".string_between_markers("START", "END")	
+  def string_between_markers marker1, marker2
+    self[/#{Regexp.escape(marker1)}(.*?)#{Regexp.escape(marker2)}/m, 1]
+  end
+  
+  def to_bool
+    return true if self == true || self =~ (/(true|t|yes|y|1)$/i)
+    return false if self == false || self.empty? || self =~ (/(false|f|no|n|0)$/i)
+    raise ArgumentError.new("invalid value for Boolean: \"#{self}\"")
+  end
+end
+
+
+
+class File
+	#file = File.new('C:\Users\tuyen.lq\Downloads\device_log.txt',"r")
+	#a = file.filetoarray()
+	#puts a[0]
+	def filetoarray()
+		return IO.readlines(self.path)		
+	end
+	
+	#a = ['a', 'b', 'c', 'd']
+	#file = File.open('C:\Users\tuyen.lq\Downloads\log.txt',"w+")
+	#file.arraytofile(a)
+	def arraytofile(a)
+		self.puts(a)
+	end
+end
+
+
+
+
+
+class Command
+	#---------------------------------------------------------------------------------------------------'
+	#@Description Executes CMD command.
+	#@Param {Integer} windowStyle 
+	#   0 - Disappears the window.
+	#   1 - Activates and displayes the window.
+	#   2 - Activates and displayes the window in MINimized state.
+	#   3 - Activates and displayes the window in MAXimized state.
+	#@Param {Boolean} waitOnReturn
+	#   TRUE - Wait for the ending of the command execution.
+	#   FALSE - Do not wait for the ending of the command execution.
+	#@Return {Integer} An exit code of the called application.
+	'---------------------------------------------------------------------------------------------------'
+	#RunCmdCommand ('dir')
+	def RunCmdCommand( command)    
+		exec( "cmd.exe /C " << command)
+	end
+end
+
+
+##########################################################################################################################
+													#repeat_steps.rb
+##########################################################################################################################
+#encoding: utf-8
+#####Include step compound########
+Given /^browser (\d+) is navigated "(.*?)"$/ do |driver, url|  
+  # Easier to do "extract steps from plain text" refactorings with cut and paste!
+  steps %Q{    	
+	Given browser #{driver} navigate_to "#{url}"
+  }
+end
+
+Given /^browser (\d+) steps by "(.*?)"$/ do |driver, url|    
+  steps "Given browser #{driver} navigate_to " << '"' << "#{url}" << '"'
+end
+
+Given /^select dropdown list$/ do   
+  steps %Q{    	
+	Given browser 1 navigate_to "http://demos.telerik.com/kendo-ui/dropdownlist/index"
+	When wait 3
+	When browser 1 clickDropdownlist "CAPCOLOR"
+	When wait 1
+	When browser 1 selectDropdownlistByValue "CHILDREN_CAPCOLOR" value "Grey"	
+  }
+end
+
+Given /^browser (\d+) do open "(.*?)" click "(.*?)" select dropdown list "(.*?)" value "(.*?)"$/ do |driver, url, dropdownicon, dropdownlist, value|  
+	steps "Given browser #{driver} navigate_to " << '"' << "#{url}" << '"'
+	steps "When wait 3"
+	steps "When browser #{driver} clickDropdownlist " << '"' << "#{dropdownicon}" << '"'
+	steps "When wait 1"
+	steps "When browser #{driver} selectDropdownlistByValue " << '"' << "#{dropdownlist}" << '"' <<" value " << '"' << "#{value}" << '"'	
+end
+
+##########################################################################################################################
+													#notverify_steps.rb
+##########################################################################################################################
+#encoding: utf-8
+#not verify step
+Given /^not verify browser (\d+) navigate_to "(.*?)"$/ do |driver, url|	
+	$sel.notverify_navigate_to(driver.to_i, url)
+end
+
+
 
 
