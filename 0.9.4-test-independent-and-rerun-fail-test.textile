@@ -1,0 +1,197 @@
+cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt
+cucumber @rerun.txt --format html --out reports1.html
+
+
+##########################################################################################################################
+													#bank_sel_compound.properties
+##########################################################################################################################
+GoogleWebText=>name==q1
+CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header			   
+CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
+CHILDREN_CAPCOLOR1=>class_name==k-item
+Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
+tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+
+##########################################################################################################################
+													#bank_sel_compound.feature
+##########################################################################################################################
+#encoding: utf-8
+
+Feature: bank_sel_compound
+	
+Scenario: Selenium Suite set up	browser 1
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Then browser 1 close
+	
+Scenario: step call step	
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given browser 1 is navigated "https://www.google.com/ncr"
+	Then browser 1 close
+	
+Scenario: step call step
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given browser 1 steps by "https://www.google.com/ncr"
+	Then browser 1 close
+
+Scenario: step call step with parameter
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given select dropdown list
+	Given browser 1 do open "http://demos.telerik.com/kendo-ui/dropdownlist/index" click "CAPCOLOR" select dropdown list "CHILDREN_CAPCOLOR" value "Grey"
+	Then browser 1 close
+
+
+Scenario: Keyword driven
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given browser 1 navigate_to "https://www.yahoo.com"
+	When browser 1 setWebtext "GoogleWebText" value "100"	
+	#And browser 1 waitforAttribute "GoogleWebText" attribute "name" value "q"
+	And browser 1 submit "GoogleWebText"
+	And browser 1 waitforPage "100"	
+	When wait 3
+	Then browser 1 close
+	
+Scenario: Get webtable cells
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given browser 1 navigate_to "http://demos.telerik.com/kendo-ui/grid/filter-row"
+	When browser 1 getWebtableCells "Order" row 1 col 1 store to variable 1
+	Then compare_output variable 1 with "10248"
+	Then browser 1 close
+	
+#######table#############	
+Scenario: Get all Web table
+	Given use_webtool "selenium"
+	Given browser 1 open "firefox"
+	Given browser 1 navigate_to "http://demos.telerik.com/kendo-ui/grid/filter-row"
+	When wait 1
+	When browser 1 getWebtableAndcomparewith "tableOrder" rows 3 cols 3:
+	  | 0 | 1 |2|
+	  | 10248 | Vins et alcools Chevalier |32.38|
+	  | 10249 | Toms Spezialitäten |11.61|
+	  | 10250 | Hanari Carnes |65.83|
+	Then browser 1 close
+	
+
+
+
+
+
+
+##########################################################################################################################
+													#bank_steps.rb
+##########################################################################################################################
+#encoding: utf-8
+
+#Before do |scenario|
+#	@output = {}
+#	@featureName = scenario.feature.name
+#	@continue = true
+	#$sel = SeleniumAPI.new()
+	#$sel = WatirAPI.new()	
+#end
+
+#After do
+  ## teardown code
+  #$sel.close(driver.to_i)
+#end
+
+#####################################################
+##Senario4-Selenium
+Given /^use_webtool "(.*?)"$/ do |tool|	
+	@output = {}
+	@featureName = 'bank_sel_compound'
+	@continue = true
+	case tool
+	 when "watir" then $sel = WatirAPI.new()	
+	#'./features/step_definitions/repository.properties'	
+	 when "selenium" then $sel = SeleniumAPI.new("./features/properties/#{@featureName}.properties") 		 
+	 else $sel = nil
+	end		
+end
+
+Given /^set execution "(.*?)"$/ do |flag|
+  @continue = flag.to_bool
+end
+
+##Senario4-Selenium
+Given /^browser (\d+) open "(.*?)"$/ do |driver, browser|	
+	$sel.open(driver.to_i,browser)
+	puts "blahblahblahSTARTfoofoofooENDwowowowowo".string_between_markers("START", "END")
+end
+
+Given /^browser (\d+) navigate_to "(.*?)"$/ do |driver, url|
+	$sel.navigate_to(driver.to_i, url)
+end
+
+
+When /^browser (\d+) setWebtext "(.*?)" value "(.*?)"$/ do |driver, objectname, value|	
+	$sel.setwebtext(driver.to_i, objectname, value){$sel.notverify_navigate_to(driver.to_i, "https://www.google.com/ncr")}
+end
+
+And /^browser (\d+) clickButton "(.*?)"$/ do |driver, objectname|	
+	$sel.clickbutton(driver.to_i, objectname)
+end
+
+And /^browser (\d+) submit "(.*?)"$/ do |driver, objectname|	
+	$sel.submit(driver.to_i, objectname)
+end
+
+And /^browser (\d+) waitforPage "(.*?)"$/ do |driver, expected|
+	$sel.waiforpage(driver.to_i, expected)
+end
+
+And /^browser (\d+) waitforAttribute "(.*?)" attribute "(.*?)" value "(.*?)"$/ do |driver, objectname, attribute, expected|
+	$sel.waitforAttribute(driver.to_i, objectname, attribute, expected)
+end
+
+When /^browser (\d+) clickDropdownlist "(.*?)"$/ do |driver, objectname|
+	$sel.clickelement(driver.to_i, objectname)
+end
+
+When /^wait (\d+)$/ do |time|
+	sleep time.to_i
+end
+
+When /^browser (\d+) selectDropdownlistByValue "(.*?)" value "(.*?)"$/ do |driver, objectname, value|
+	$sel.selectdropdownlistbyvalue(driver.to_i, objectname, value)
+end
+
+When /^browser (\d+) getWebtableCells "(.*?)" row (\d+) col (\d+) store to variable (\d+)$/ do |driver, objectname, row, col, variable|
+	@output[variable.to_i] = $sel.getwebtablecell(driver.to_i, objectname, row.to_i, col.to_i)
+end
+
+Then /^compare_output variable (\d+) with "(.*?)"$/ do |variable, value|
+	#@output.should equal(value)
+	expect(@output[variable.to_i]).to eq(value)
+end
+
+When /^browser (\d+) getWebtableAndcomparewith "(.*?)" rows (\d+) cols (\d+):$/ do |driver, objectname, rows, cols, table|
+	hashers = []
+	table.hashes.each do |hash|
+		hashers << hash
+	end
+	#puts $sel.getwebtable(objectname, rows.to_i-1, cols.to_i-1)	
+	expect($sel.getwebtable(driver.to_i, objectname, rows.to_i-1, cols.to_i-1)).to eq(hashers)
+end
+
+Then /^browser (\d+) close$/ do|driver|
+	$sel.close(driver.to_i)
+end
+
+
+#####Watir################
+When /^browser (\d+) clickSpan "(.*?)"$/ do |driver, objectname|
+	$sel.clickspan(driver.to_i, objectname)
+end
+
+When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
+	$sel.clickli(driver.to_i, value)
+end
+
+
