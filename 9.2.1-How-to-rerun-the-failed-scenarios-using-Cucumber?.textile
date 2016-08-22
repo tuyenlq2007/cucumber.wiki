@@ -2,11 +2,11 @@
 
 Run Cucumber with rerun formatter:
 
-cucumber features/adding.feature -f pretty -f rerun --out rerun.txt
+cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt
 
 It will output locations of all failed scenarios to this file.
 
 Then you can rerun them by using
 
-cucumber features/adding.feature -f pretty -f rerun --out rerun.txt || cucumber @rerun.txt
+cucumber @rerun.txt --format html --out reports1.html
 
