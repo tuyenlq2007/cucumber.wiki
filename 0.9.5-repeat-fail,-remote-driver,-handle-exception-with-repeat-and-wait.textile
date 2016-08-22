@@ -1,3 +1,10 @@
+#remote driver
+cd D:\java\selenium
+java -jar selenium-server-standalone-2.53.1.jar
+
+cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt || cucumber @rerun.txt --format html --out reports1.html
+
+
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
