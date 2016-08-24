@@ -1,3 +1,21 @@
+#english-guide
+
+http://asia.amateurtraveler.com/travel-to-guizhou-china-transcript/
+
+http://www.english-guide.org/category/listening/travel
+
+http://learnenglishteens.britishcouncil.org/skills/listening-skills-practice
+
+http://www.henry4school.fr/Travelling/travel/listening.htm
+
+#ebook download
+http://it-ebooks.directory/book-1934356808.html
+
+#Automation book
+https://books.google.com.vn/books?id=ryVM-XTNiI0C&pg=PA373&lpg=PA373&dq=%22experiences+of+test+automation%22+pdf&source=bl&ots=UIo7tRrlhs&sig=2i6JaC3m7QFT2VIYrHeMuF9hrJA&hl=vi&sa=X&redir_esc=y#v=onepage&q&f=false
+
+
+
 #Requirement for Design Framework
 
 http://www.oracle.com/technetwork/articles/entarch/shrivastava-automated-frameworks-1692936.html
