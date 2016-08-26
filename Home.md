@@ -9,7 +9,10 @@ http://learnenglishteens.britishcouncil.org/skills/listening-skills-practice
 http://www.henry4school.fr/Travelling/travel/listening.htm
 
 #ebook download
+
 http://it-ebooks.directory/book-1934356808.html
+
+http://it-ebooks.info/book/3121/
 
 #Automation book
 https://books.google.com.vn/books?id=ryVM-XTNiI0C&pg=PA373&lpg=PA373&dq=%22experiences+of+test+automation%22+pdf&source=bl&ots=UIo7tRrlhs&sig=2i6JaC3m7QFT2VIYrHeMuF9hrJA&hl=vi&sa=X&redir_esc=y#v=onepage&q&f=false
