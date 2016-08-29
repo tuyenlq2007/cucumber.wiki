@@ -167,6 +167,10 @@ http://www.tutorialspoint.com/ruby/ruby_classes.htm
 
 http://rubylearning.com/satishtalim/features.html
 
+##Concurrency
+
+https://books.google.com.vn/books?id=bJkznhZBG6gC&pg=PA745&lpg=PA745&dq=ruby+multithreading+book&source=bl&ots=AmO-f5tYRK&sig=9t6udFoakqIYhyIirBuPnPve-8o&hl=en&sa=X&redir_esc=y#v=onepage&q=ruby%20multithreading%20book&f=false
+
 ##Design Pattern
 
 https://github.com/nslocum/design-patterns-in-ruby
