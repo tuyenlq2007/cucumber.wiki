@@ -20,3 +20,17 @@ puts t2.status
  puts 	"funct at: #{Time.now} I'm ending"
 puts t2.status 
 #:::::::::::::::::::::::::::::::::::::::::
+
+
+# #:::::::::::::::::::::::::::::::::::::::::
+# #Thread mutex keep log
+# #:::::::::::::::::::::::::::::::::::::::::
+require 'thread'
+list = []
+mutex = Mutex.new
+a = Thread.new {mutex.synchronize{ sleep(1); 3.times {list.push "Thread 1"}}}
+b = Thread.new {mutex.synchronize{ 3.times {list.push "Thread 2"}}}
+a.join
+b.join
+p list
+# #:::::::::::::::::::::::::::::::::::::::::
