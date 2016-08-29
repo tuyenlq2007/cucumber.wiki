@@ -1,12 +1,18 @@
 #english-guide
 
-http://asia.amateurtraveler.com/travel-to-guizhou-china-transcript/
+english-guide
+
+https://www.google.com/#q=podcast+transcript+english
+
+http://amateurtraveler.com/tag/podcast-transcript/
 
 http://www.english-guide.org/category/listening/travel
 
-http://learnenglishteens.britishcouncil.org/skills/listening-skills-practice
+	http://learnenglishteens.britishcouncil.org/skills/listening-skills-practice
 
 http://www.henry4school.fr/Travelling/travel/listening.htm
+
+http://linkengpark.com/?s=travel&searchsubmit=
 
 #ebook download
 
