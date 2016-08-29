@@ -2,6 +2,7 @@
 #Thread parallel with main
 #:::::::::::::::::::::::::::::::::::::::::
 #thread
+require 'thread'
 t2=Thread.new{func2()}
  def func2
 	i = 1
