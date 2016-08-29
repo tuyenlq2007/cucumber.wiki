@@ -22,9 +22,9 @@ puts t2.status
 #:::::::::::::::::::::::::::::::::::::::::
 
 
-# #:::::::::::::::::::::::::::::::::::::::::
-# #Thread mutex keep log
-# #:::::::::::::::::::::::::::::::::::::::::
+#:::::::::::::::::::::::::::::::::::::::::
+#Thread mutex keep log
+#:::::::::::::::::::::::::::::::::::::::::
 require 'thread'
 list = []
 mutex = Mutex.new
@@ -33,12 +33,12 @@ b = Thread.new {mutex.synchronize{ 3.times {list.push "Thread 2"}}}
 a.join
 b.join
 p list
-# #:::::::::::::::::::::::::::::::::::::::::
+#:::::::::::::::::::::::::::::::::::::::::
 
 
 
 #:::::::::::::::::::::::::::::::::::::::::
-#Thread mutex wait and sysnal
+#Thread mutex wait and signal
 #:::::::::::::::::::::::::::::::::::::::::
 require 'thread'
 list = []
