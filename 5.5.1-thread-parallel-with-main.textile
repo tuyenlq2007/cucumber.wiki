@@ -23,6 +23,7 @@ puts t2.status
 
 
 #:::::::::::::::::::::::::::::::::::::::::
+#Synchronizing Access to an Object
 #Thread mutex keep log
 #:::::::::::::::::::::::::::::::::::::::::
 require 'thread'
@@ -38,6 +39,7 @@ p list
 
 
 #:::::::::::::::::::::::::::::::::::::::::
+#Synchronizing Access to an Object
 #Thread mutex wait and signal
 #:::::::::::::::::::::::::::::::::::::::::
 require 'thread'
