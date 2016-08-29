@@ -1,0 +1,21 @@
+
+#Thread parallel with main
+#:::::::::::::::::::::::::::::::::::::::::
+#thread
+t2=Thread.new{func2()}
+ def func2
+	i = 1
+	while i < 10
+      puts "func2 at: #{Time.now} I'm verifying"
+      sleep(1)
+	  puts "func2 at: #{Time.now} I stop verifying"
+	  i=i+1
+	 end
+ end
+ #Main
+puts t2.status
+ puts 	"funct at: #{Time.now} I'm starting "			
+ sleep(1)
+ puts 	"funct at: #{Time.now} I'm ending"
+puts t2.status 
+#:::::::::::::::::::::::::::::::::::::::::
