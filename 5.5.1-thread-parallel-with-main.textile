@@ -34,3 +34,19 @@ a.join
 b.join
 p list
 # #:::::::::::::::::::::::::::::::::::::::::
+
+
+
+#:::::::::::::::::::::::::::::::::::::::::
+#Thread mutex wait and sysnal
+#:::::::::::::::::::::::::::::::::::::::::
+require 'thread'
+list = []
+mutex = Mutex.new
+cv = ConditionVariable.new
+a = Thread.new {mutex.synchronize{ sleep(1); cv.wait(mutex); list.push "Thread 1"}}
+b = Thread.new {mutex.synchronize{ list.push "Thread 2"; cv.signal; list.push "Thread 2"}}
+a.join
+b.join
+p list
+#:::::::::::::::::::::::::::::::::::::::::
