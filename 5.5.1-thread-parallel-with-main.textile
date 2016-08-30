@@ -35,7 +35,33 @@ a.join
 b.join
 p list
 #:::::::::::::::::::::::::::::::::::::::::
+Deadlock
+When we start using Mutex objects for thread exclusion we must be careful to avoid
+deadlock. Deadlock is the condition that occurs when all threads are waiting to acquire
+a resource held by another thread. Because all threads are blocked, they cannot release
+the locks they hold. And because they cannot release the locks, no other thread can
+acquire those locks.
 
+
+# Classic deadlock: two threads and two locks
+require 'thread'
+m,n = Mutex.new, Mutex.new
+t = Thread.new {
+	m.lock
+	puts "Thread t locked Mutex m"
+	sleep 1
+	puts "Thread t waiting to lock Mutex n"
+	n.lock
+}
+s = Thread.new {
+	n.lock
+	puts "Thread s locked Mutex n"
+	sleep 1
+	puts "Thread s waiting to lock Mutex m"
+	m.lock
+}
+t.join
+s.join
 
 
 #:::::::::::::::::::::::::::::::::::::::::
