@@ -82,3 +82,35 @@ sleep(2)
 p x
 #:::::::::::::::::::::::::::::::::::::::::
 
+
+
+#:::::::::::::::::::::::::::::::::::::::::
+#Thread private variable Thread.current["mycount"]
+#:::::::::::::::::::::::::::::::::::::::::
+x = 0
+t1 = Thread.new do
+# This thread can query and set the variable x
+Thread.current["x"] = 0
+Thread.current["x"] = Thread.current["x"] + 1
+p "T1 = " << Thread.current["x"].to_s
+sleep(1)
+Thread.current["x"]= Thread.current["x"] + 2
+p "T1 end = " << Thread.current["x"].to_s
+end
+
+t2 = Thread.new do
+# This thread and also query and set x
+Thread.current["x"] = 0
+Thread.current["x"] = Thread.current["x"] - 1
+p "T2 = " << Thread.current["x"].to_s
+sleep (1)
+Thread.current["x"]= Thread.current["x"] - 2
+p "T2 end = " << Thread.current["x"].to_s
+end
+
+#main thread
+sleep(1)
+p x
+sleep(2)
+p x
+#:::::::::::::::::::::::::::::::::::::::::
