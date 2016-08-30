@@ -52,3 +52,33 @@ a.join
 b.join
 p list
 #:::::::::::::::::::::::::::::::::::::::::
+
+
+
+#:::::::::::::::::::::::::::::::::::::::::
+#Thread variable
+#:::::::::::::::::::::::::::::::::::::::::
+x = 0
+t1 = Thread.new do
+# This thread can query and set the variable x
+x = x + 1
+p "T1 = " << x.to_s
+sleep(1)
+x= x + 2
+p "T1 end = " << x.to_s
+end
+t2 = Thread.new do
+# This thread and also query and set x
+# And it can query and set t1 and t2 as well.
+x = x - 1
+p "T2 = " << x.to_s
+sleep (1)
+x= x - 2
+p "T2 end = " << x.to_s
+end
+sleep(1)
+p x
+sleep(2)
+p x
+#:::::::::::::::::::::::::::::::::::::::::
+
