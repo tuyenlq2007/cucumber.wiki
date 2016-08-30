@@ -1,0 +1,57 @@
+#:::::::::::::::::::::::::::::::::::::::::
+#Synchronizing Access to an Object
+#Thread mutex keep log
+#:::::::::::::::::::::::::::::::::::::::::
+require 'thread'
+list = []
+mutex = Mutex.new
+a = Thread.new {mutex.synchronize{ sleep(1); 3.times {list.push "Thread 1"}}}
+b = Thread.new {mutex.synchronize{ 3.times {list.push "Thread 2"}}}
+a.join
+b.join
+p list
+#:::::::::::::::::::::::::::::::::::::::::
+Deadlock
+When we start using Mutex objects for thread exclusion we must be careful to avoid
+deadlock. Deadlock is the condition that occurs when all threads are waiting to acquire
+a resource held by another thread. Because all threads are blocked, they cannot release
+the locks they hold. And because they cannot release the locks, no other thread can
+acquire those locks.
+
+
+# Classic deadlock: two threads and two locks
+require 'thread'
+m,n = Mutex.new, Mutex.new
+t = Thread.new {
+	m.lock
+	puts "Thread t locked Mutex m"
+	sleep 1
+	puts "Thread t waiting to lock Mutex n"
+	n.lock
+}
+s = Thread.new {
+	n.lock
+	puts "Thread s locked Mutex n"
+	sleep 1
+	puts "Thread s waiting to lock Mutex m"
+	m.lock
+}
+t.join
+s.join
+
+
+#:::::::::::::::::::::::::::::::::::::::::
+#Synchronizing Access to an Object
+#Thread mutex wait and signal
+#:::::::::::::::::::::::::::::::::::::::::
+require 'thread'
+list = []
+mutex = Mutex.new
+cv = ConditionVariable.new
+a = Thread.new {mutex.synchronize{ sleep(1); cv.wait(mutex); list.push "Thread 1"}}
+b = Thread.new {mutex.synchronize{ list.push "Thread 2"; cv.signal; list.push "Thread 2"}}
+a.join
+b.join
+p list
+#:::::::::::::::::::::::::::::::::::::::::
+
