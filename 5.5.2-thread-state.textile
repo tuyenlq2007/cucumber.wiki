@@ -57,6 +57,20 @@ method raise. If the thread cannot handle the exception you have imposed on it, 
 enter the
 
 
+a = Thread.new { raise("die now") }
+b = Thread.new { Thread.stop }
+c = Thread.new { Thread.exit }
+d = Thread.new { sleep }
+sleep(1)
+d.kill                  #=> #<Thread:0x401b3678 aborting>
+sleep(1)
+p a.status                #=> nil
+p b.status                #=> "sleep"
+p c.status                #=> false
+p d.status                #=> "false"
+p Thread.current.status   #=> "run"
+
+###########################################
 thr = Thread.new { sleep }
 sleep(1)
 p thr.status # => "sleep"
