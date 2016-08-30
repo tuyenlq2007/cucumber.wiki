@@ -12,6 +12,31 @@ but the SizedQueue variant has a maximum size. If the queue is already at its ma
 size, then the method for adding a value to the queue will block until the consumer
 thread removes a value from the queue.
 
+#producer/consumer
+
+
+require 'thread'
+
+queue = Queue.new
+
+producer = Thread.new do
+  5.times do |i|
+    sleep rand(i) # simulate expense
+    queue << i
+    puts "#{i} produced"
+  end
+end
+
+consumer = Thread.new do
+  5.times do |i|
+    value = queue.pop
+    sleep rand(i/2) # simulate expense
+    puts "consumed #{value}"
+  end
+end
+
+consumer.join
+
 
 #sample queue
 require 'thread'
