@@ -13,27 +13,28 @@ size, then the method for adding a value to the queue will block until the consu
 thread removes a value from the queue.
 
 
-
+#sample queue
 require 'thread'
 a = [-2,-1,0,1,2]
 count = 0
 q = Queue.new
- a.each do |item| # For each item
-			Thread.new do # Create a new thread
-				 q.enq(item) # Map and enqueue mapped value
-				 p item
-			 end
-			 count += 1 # Count items
+a.each do |item| # For each item
+		Thread.new do # Create a new thread
+			 q.enq(item) # Map and enqueue mapped value
+			 p "a " << item.to_s
 		 end
+		 count += 1 # Count items
+	 end
 
 t = Thread.new do # Create injector thread				 
-		 while(count > 0) # Loop once for each item
-			 x = q.deq # Dequeue value and inject
-			 count -= 1 # Count down
-		 end
-		 p x # Thread value is injected value
-	end
-
+	 while(count > 0) # Loop once for each item
+		 x = q.deq # Dequeue value and inject
+		 p "t " << x.to_s # Thread value is injected value	
+		 count -= 1 # Count down			 
+	 end
+	 "t " << x.to_s # Thread value is injected value
+end
+p t.value
 
 
 
