@@ -1,0 +1,63 @@
+The standard thread library defines the Queue and SizedQueue data structures specifically
+for concurrent programming. They implement thread-safe FIFO queues and are intended
+for a producer/consumer model of programming. Under this model, one thread
+produces values of some sort and places them on a queue with the enq (enqueue) method
+or its synonym push. Another thread “consumes” these values, removing them from
+the queue with the deq (dequeue) method as needed. (The pop and shift methods are
+synonyms for deq.)
+The key features of Queue that make it suitable for concurrent programming is that the
+deq method blocks if the queue is empty and waits until the producer thread adds a
+value to the queue. The Queue and SizedQueue classes implement the same basic API,
+but the SizedQueue variant has a maximum size. If the queue is already at its maximum
+size, then the method for adding a value to the queue will block until the consumer
+thread removes a value from the queue.
+
+
+
+#another sample: Concurrent iterators & Queue and SizedQueue
+require 'thread'
+module Enumerable
+#Concurrent iterators The following code adds a method conmap (for concurrent map)
+#to the Enumerable module. It works like map but processes each element of the input
+#array using a separate thread:
+	def conmap(&block) # Define a new method that expects a block
+		threads = [] # Start with an empty array of threads
+		self.each do |item| # For each enumerable item
+		# Invoke the block in a new thread, and remember the thread
+		threads << Thread.new { block.call(item) }
+		end
+		# Now map the array of threads to their values
+		threads.map {|t| t.value } # And return the array of values
+	end
+	
+#We now define a method that combines a concurrent map with a concurrent inject
+	def conject(initial, mapper, injector)
+		# Use a Queue to pass values from mapping threads to injector thread
+		q = Queue.new
+		count = 0 # How many items?
+		each do |item| # For each item
+			Thread.new do # Create a new thread
+				q.enq(mapper[item]) # Map and enqueue mapped value
+			end
+			count += 1 # Count items
+		end
+		t = Thread.new do # Create injector thread		
+				x = initial # Start with specified initial value
+				while(count > 0) # Loop once for each item
+					x = injector[x,q.deq] # Dequeue value and inject
+					count -= 1 # Count down
+				end
+				x # Thread value is injected value
+		end
+		t.value # Wait for injector thread and return its value
+	end
+end
+a = [-2,-1,0,1,2]
+#p a.conmap({-2=>"-a",-1=>"-b",0=>"c",1=>"b",2=>"a"})
+amap = ["-a","-b","c","b","a"]
+a.conmap{ 5.times{|i| p "hello" << i.to_s}}
+mapper = lambda {|x| x*x }
+injector = lambda {|total,x| total+x }
+p mapper[2]
+p injector[2,3]
+p a.conject(0, mapper, injector)
