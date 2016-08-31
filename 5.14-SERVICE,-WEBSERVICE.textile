@@ -1,1 +1,24 @@
-A
+
+#http://webapps-for-beginners.rubymonstas.org/sinatra/params.html
+require 'sinatra'
+
+
+#http://localhost:4567/monstas
+get "/monstas" do  
+  erb :monstas	 
+end
+
+#http://localhost:4567/name
+get "/name" do
+  "You said '#{$name}'"
+end
+
+#http://localhost:4567/name
+get "/verify" do
+  "You said '#{$name}'"
+end
+
+post "/monstas" do
+  $name = params["name"]    
+  redirect "/name"
+end
