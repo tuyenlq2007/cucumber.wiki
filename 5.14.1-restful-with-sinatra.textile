@@ -1,4 +1,38 @@
 
+#http://webapps-for-beginners.rubymonstas.org/sinatra/params.html
+require 'sinatra'
+
+before do
+	@name = "no"
+end 
+
+#http://localhost:4567/monstas/monstas 
+get "/monstas/:name" do
+	params.inspect
+end 
+
+#http://localhost:4567/monstas
+get "/monstas" do
+  erb :monstas	 
+end
+
+#http://localhost:4567/name
+get "/name" do
+  "You said '#{@name}'"
+end
+
+post "/monstas" do
+  @name = params["name"]  
+  "You said '#{@name}'"
+end
+
+
+views\monstas.erb
+<form action="/monstas" method="post">
+  <input type="text" name="name" value="<%= @name %>">
+  <input type="submit">
+</form>
+
 #sample restful with sinatra
 #http://localhost:4567/throw/scissors
 require 'sinatra'
