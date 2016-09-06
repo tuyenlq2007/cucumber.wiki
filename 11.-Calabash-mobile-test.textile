@@ -1,0 +1,7 @@
+
+
+http://blog.bimarian.com/calabash-android-testing-framework-2/
+
+calabash-android resign D:\java\seleandroid\selendroid-test-app-0.10.0.apk
+
+calabash-android run D:\java\seleandroid\selendroid-test-app-0.10.0.apk
