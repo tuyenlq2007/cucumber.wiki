@@ -757,3 +757,15 @@ class Command
 		exec( "cmd.exe /C " << command)
 	end
 end
+
+
+##########################################################################################################################
+													#bank_sel_compound.properties
+##########################################################################################################################
+selenium_stand_alone=>http://127.0.0.1:4444/wd/hub
+GoogleWebText=>name==q
+CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header			   
+CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
+CHILDREN_CAPCOLOR1=>class_name==k-item
+Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
+tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
