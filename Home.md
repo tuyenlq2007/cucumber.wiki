@@ -116,7 +116,16 @@ Put cucumber.yml contents
 default: --format html --out report<%= ENV['TEST_ENV_NUMBER'] %>.html
 
 
+#Remote Webdriver
+Selenium standalone server
+
+D:\java\selenium>java -jar selenium-server-standalone-2.53.1.jar
+
+
+
+
 #Run
+
 
 cd C:\Ruby22-x64\cucumbertest\suit1
 #run private feature
