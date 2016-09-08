@@ -1,0 +1,28 @@
+#C:\Ruby23-x64\rakesample.rb
+require 'rubygems'
+require 'cucumber'
+require 'cucumber/rake/task'
+
+
+Cucumber::Rake::Task.new(:features) do |t|
+	t.cucumber_opts = "features/adding.feature --format json --out C:\\Users\\tuyen.lq\\.jenkins\\workspace\\rakesample\\reports.json"
+end
+
+
+
+job rakesample
+
+Project name = rakesample
+
+Restrict where this project can be run: checked
+Label Expression = a
+
+Tasks = features
+
+Rake file = C:\Ruby23-x64\rakesample.rb
+
+
+Rake working directory	 = C:\Ruby23-x64
+
+
+Cucumber JSON report files = *.json
