@@ -1,0 +1,40 @@
+require 'singleton'
+
+class SimpleLogger
+  include Singleton
+
+  attr_accessor :level
+
+  ERROR = 1
+  WARNING = 2
+  INFO = 3
+
+  def initialize   
+    @level = WARNING
+  end
+
+  def error(msg)
+    puts(msg)
+  end
+
+  def warning(msg)
+    puts(msg) if @level >= WARNING
+  end
+
+  def info(msg)
+    puts(msg) if @level >= INFO
+  end
+end
+ 
+ logger = SimpleLogger.instance
+ puts logger.level
+ logger.info('Computer wins chess game.')
+ 
+ logger1 = SimpleLogger.instance
+ puts logger1.level
+ logger1.warning('AE-35 hardware failure predicted.')
+ 
+ logger2 = SimpleLogger.instance
+ puts logger2.level
+ logger2.error('HAL-9000 malfunction, take emergency action!')
+ 
