@@ -88,3 +88,10 @@ xpath=//div[3]/div[2]/div/div/h4[2]/following::*[contains(@class,'k-widget k-dro
 #find xpath with child condition
 
 xpath=//*[text()='Ana Trujillo']/parent::td
+
+
+#find xpath with text()
+
+//div/span[contain(text(),'Trades')]
+
+//div/span[contain(.,'Trades')]
