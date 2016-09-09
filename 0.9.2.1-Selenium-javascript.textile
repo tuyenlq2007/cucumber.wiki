@@ -27,3 +27,24 @@
   driver.execute_script("arguments[0].click();", element)
   sleep 3
   driver.quit()
+
+
+
+	
+#jscript getelement byxpath and sendkeys
+  require "selenium-webdriver"
+  driver = Selenium::WebDriver.for :chrome
+  driver.navigate.to "http://google.com"
+# # # # #sleep 1
+	s = 
+	 "function getElementByXpath(path) {
+		return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+	 };
+		getElementByXpath(" << '"' << "//input[@id='lst-ib']" << '"' << ").setAttribute('value', 'google')
+	"	
+  driver.execute_script(s)
+  element = driver.find_element(:xpath, "//input[@name='btnK']")
+  driver.execute_script("arguments[0].click();", element)
+  sleep 3
+  driver.quit()	
+	
