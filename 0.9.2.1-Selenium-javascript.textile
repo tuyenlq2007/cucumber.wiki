@@ -13,3 +13,17 @@
  driver.execute_script("arguments[0].click();", element)
 # sleep 3
  driver.quit()
+
+
+#sendkeys by function
+  require "selenium-webdriver"
+  driver = Selenium::WebDriver.for :chrome
+  driver.navigate.to "http://google.com"
+# # # # #sleep 1
+	d = 	"function getElementByID(path) {document.getElementById(path).setAttribute('value', 'google')};
+			getElementByID('lst-ib')"
+  driver.execute_script(d)
+  element = driver.find_element(:xpath, "//input[@name='btnK']")
+  driver.execute_script("arguments[0].click();", element)
+  sleep 3
+  driver.quit()
