@@ -67,3 +67,84 @@ fred.add_observer(tax_man)
 
 # Give Fred a raise
 fred.salary = 35_000
+
+
+
+##############################
+####Enhancement observer######
+##############################
+
+
+class Subject
+  # extend Forwardable
+
+  # def_instance_delegator :@observers, :<<, :add_observer
+  # def_instance_delegator :@observers, :delete, :delete_observer
+
+  def initialize
+    @observers = []
+  end
+
+  def add_observer(observer)
+    @observers << observer
+  end
+
+  def delete_observer(observer)
+    @observers.delete(observer)
+  end
+
+  def salary=()
+	notify_observers
+  end
+  
+  def notify_observers
+    @observers.each do |observer|
+      observer.update(self)
+    end
+  end
+end
+
+
+class Employee < Subject
+  
+  attr_reader :name, :title
+  attr_reader :salary
+
+  def initialize(name, title, salary)
+    super()
+    @name = name
+    @title = title
+    @salary = salary
+  end
+
+  def salary=(new_salary)
+    @salary = new_salary
+    super()
+  end
+end
+
+class TaxMan
+  def update(changed_employee)
+    puts "Send #{changed_employee.name} a new tax bill!"
+  end
+end
+
+class Payroll
+  def update(changed_employee)
+    puts "Cut a new check for #{changed_employee.name}!"
+    puts "His salary is now #{changed_employee.salary}!"
+  end
+end
+
+
+
+fred = Employee.new('Fred Flintstone', 'Crane Operator', 30_000)
+
+payroll = Payroll.new
+fred.add_observer(payroll)
+
+tax_man = TaxMan.new
+fred.add_observer(tax_man)
+
+# Give Fred a raise
+fred.salary = 35_000
