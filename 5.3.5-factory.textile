@@ -1,0 +1,46 @@
+
+class ShapeFactory
+	
+	def get_shape(type)
+		case type
+			when 'CIRCLE'    then Circle.new
+			when 'RECTANGLE' then Rectangle.new
+			when 'SQUARE'    then Square.new
+		end
+	end
+end
+
+class Shape
+  def draw
+    puts 'must implement draw() method in subclass'
+  end
+end
+
+class Square < Shape
+  def draw
+    puts 'Inside Square::draw() method.'
+  end
+end
+
+class Rectangle < Shape
+  def draw
+    puts 'Inside Rectangle::draw() method.'
+  end
+end
+
+class Circle < Shape
+  def draw
+    super()
+  end
+end
+
+shape_factory = ShapeFactory.new
+
+circle = shape_factory.get_shape('CIRCLE')
+circle.draw
+
+rectangle = shape_factory.get_shape('RECTANGLE')
+rectangle.draw
+
+square = shape_factory.get_shape('SQUARE')
+square.draw
