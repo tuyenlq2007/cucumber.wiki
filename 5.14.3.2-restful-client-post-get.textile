@@ -1,4 +1,4 @@
-
+#GET
 # #restful client example
 # #https://github.com/rest-client/rest-client
 # #sample services: http://www.geonames.org/export/ws-overview.html
@@ -15,3 +15,13 @@
 # response = RestClient.get 'http://api.geonames.org/astergdemJSON', {params: {lat:50.01, lng:10.2, username:'tuyenlq'}}
 # puts response
 
+
+#POST
+url = 'http://api.bls.gov/publicAPI/v2/timeseries/data/'
+response = RestClient.post(url,
+                           {'seriesid' => ['seriesid'],
+                            'startyear' => '1995',
+                            'endyear'   => '1998'
+                           }.to_json,
+                           :content_type => 'application/json')
+puts response
