@@ -1,0 +1,3 @@
+https://thedetaildept.com/2010/03/22/selenium-locator-tips/
+
+http://www.tothenew.com/blog/best-practices-of-choosing-good-locators-for-your-test-automation-scripts/
