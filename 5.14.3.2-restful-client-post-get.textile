@@ -16,13 +16,29 @@
 # puts response
 
 
+
 #POST
+require 'rest-client'
+require 'json' 
+#http://api.geonames.org/postalCodeLookupJSON?postalcode=759999&country=IN&username=nirmalh
+#RestClient.post(url, payload, headers={})
+#document.cookie
+#response = RestClient.post 'http://api.geonames.org/postalCodeLookupJSON', {:postalcode => '759999', :country => 'IN', :username => 'nirmalh'}, {:Authorization => '168410.4L/egrTug/MmvhFh7o2JDQ=='}
+#response = RestClient.post 'http://api.geonames.org/postalCodeLookupJSON', :postalcode => 759999, :country => 'IN', :username => 'nirmalh', :Authorization => '168410.4L/egrTug/MmvhFh7o2JDQ=='
+# response = RestClient::Request.execute(
+  # method: :post, 
+  # url: 'http://api.geonames.org/postalCodeLookupJSON',
+  # user: 'tuyenlq', 
+  # #payload: {:postalcode => '759999', :country => 'IN', :username => 'nirmalh'}
+  # )
+
+#http://www.bls.gov/developers/api_ruby.htm
+#http://api.bls.gov/publicAPI/v2/timeseries/data/LAUCN040010000000006  
 url = 'http://api.bls.gov/publicAPI/v2/timeseries/data/'
 response = RestClient.post(url,
                            {'seriesid' => ['LAUCN040010000000006','LAUCN040010000000005'],
-                            'startyear' => '1995',
-                            'endyear'   => '1998'
+                            'startyear' => '2015',
+                            'endyear'   => '2016'
                            }.to_json,
                            :content_type => 'application/json')
-puts response
 puts response
