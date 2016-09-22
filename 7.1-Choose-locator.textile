@@ -1,3 +1,29 @@
 https://thedetaildept.com/2010/03/22/selenium-locator-tips/
 
 http://www.tothenew.com/blog/best-practices-of-choosing-good-locators-for-your-test-automation-scripts/
+
+
+ID/NAME
+Id=MyButton (note in this case, “Id =” is not even required)
+
+Name=Description_Field
+
+Value=ABC XYZ
+
+Link=Contact Us
+
+By.xpath(“//div[contains(@id, ‘notifications’)]”)
+
+
+CLASS
+So instead of using this element locator: By.xpath(“//div/[@class=’menu-item menu-item-active accordeon’]”) 
+
+You better use the xpath contains function and check only for the relevant attribute value: By.xpath(“//div/[contains(@class, ‘menu-item-active’)]”) - 
+
+Both are valid element locator implementations in Selenium Webdriver: 
+By.xpath(“//div[contains(@class, ‘menu-item-active’)]/div/div”) 
+By.xpath(“//div[contains(@class, ‘menu-item-active’)]//div[@role=’button’]”) - See more at: 
+
+CSS
+
+XPATH
