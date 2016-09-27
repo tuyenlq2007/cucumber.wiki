@@ -47,4 +47,11 @@
   driver.execute_script("arguments[0].click();", element)
   sleep 3
   driver.quit()	
-	
+
+
+###java
+
+String s1 = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}";
+		String s2 = "getElementByXpath(" + '"' + "//input[@id='lst-ib1']" +'"' + ").setAttribute('value', 'google');";
+		System.out.println(js.executeScript(s1+s2));
+			
