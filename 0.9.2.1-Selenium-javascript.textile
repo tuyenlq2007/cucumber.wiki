@@ -60,3 +60,13 @@ String s1 = "function getElementByXpath(path) { return document.evaluate(path, d
 <pre><code>
 "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}; var i = 0; var err; do{try {getElementByXpath(" + '"' + "//input[@id='lst-ib1']" +'"' + ").setAttribute('value', 'google');i=500000} catch(err) {i++;}} while (err!=" + '"' + '"' +" && i < 500000);";	
 </code></pre>
+
+
+#set attribute and wait for set 9s
+<pre><code>
+String s1 = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}; try {getElementByXpath(" + '"' + "//input[@id='lst-ib1']" +'"' + ").setAttribute('value', 'google');} catch(err){setTimeout(function(){getElementByXpath(" + '"' + "//input[@id='lst-ib']" +'"' + ").setAttribute('value', 'google');},6000)}";
+</code></pre>
+
+<pre><code>
+function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}; try {getElementByXpath("//input[@id='lst-ib1']" ).setAttribute('value', 'google');} catch(err){setTimeout(function(){getElementByXpath("//input[@id='lst-ib']").setAttribute('value', 'google');},6000)}
+</code></pre>
