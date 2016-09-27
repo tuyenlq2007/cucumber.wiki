@@ -54,4 +54,8 @@
 String s1 = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}";
 		String s2 = "getElementByXpath(" + '"' + "//input[@id='lst-ib1']" +'"' + ").setAttribute('value', 'google');";
 		System.out.println(js.executeScript(s1+s2));
-			
+
+
+#click and wait
+
+"function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}; var i = 0; var err; do{try {getElementByXpath(" + '"' + "//input[@id='lst-ib1']" +'"' + ").setAttribute('value', 'google');i=500000} catch(err) {i++;}} while (err!=" + '"' + '"' +" && i < 500000);";	
