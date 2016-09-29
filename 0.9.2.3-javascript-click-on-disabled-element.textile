@@ -1,0 +1,1 @@
+Selenium can't, javascript can
