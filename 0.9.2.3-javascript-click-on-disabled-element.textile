@@ -1,1 +1,7 @@
-Selenium can't, javascript can
+	WebDriver driver = new RemoteWebDriver(new URL(
+				"http://localhost:4444/wd/hub"), DesiredCapabilities.firefox());
+		JavascriptLibrary jsLib = new JavascriptLibrary();
+		driver.navigate().to("https://material.angularjs.org/latest/demo/card");
+		String s1 = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;}; try {getElementByXpath(" + '"' + "//div[contains(@class,'md-text ng-binding')]" +'"' + ").click();} catch(err){setTimeout(function(){getElementByXpath(" + '"' + "//input[@id='lst-ib']" +'"' + ").setAttribute('value', 'google');},6000)}";
+		JavascriptExecutor js =(JavascriptExecutor)driver;
+		js.executeScript(s1);
