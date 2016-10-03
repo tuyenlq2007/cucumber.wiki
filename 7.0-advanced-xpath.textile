@@ -95,3 +95,6 @@ xpath=//*[text()='Ana Trujillo']/parent::td
 //div/span[contain(text(),'Trades')]
 
 //div/span[contain(.,'Trades')]
+
+
+//a[text()[contains(.,'Per')]]
