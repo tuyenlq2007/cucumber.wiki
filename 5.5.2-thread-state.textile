@@ -5,6 +5,7 @@ in any state other than runnable. Finally, the status method returns the state o
 thread. There are five possible return values corresponding to the five possible states
 as shown in the following table.
 
+
 Thread state | Return value
 
 Runnable     |  "run"
@@ -55,6 +56,8 @@ The thread termination methods described so far all force a thread to the termin
 normally state. You can raise an exception within another thread with the instance
 method raise. If the thread cannot handle the exception you have imposed on it, it will
 enter the
+
+<pre><code>
 
 
 a = Thread.new { raise("die now") }
@@ -112,3 +115,6 @@ thr = Thread.new { sleep }
 p thr.status # => "sleep"
 thr.exit
 p thr.status # => false
+
+</pre></code>
+
