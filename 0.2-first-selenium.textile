@@ -1,5 +1,11 @@
+</pre></code>
+<pre><code>
+
 repository.repository
 GoogleWebText=>name=q
+
+</pre></code>
+<pre><code>
 
 
 #encoding: utf-8
@@ -39,6 +45,9 @@ Scenario: Suite tear down
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -166,3 +175,6 @@ class Properties
     return properties
   end
 end
+</pre></code>
+<pre><code>
+
