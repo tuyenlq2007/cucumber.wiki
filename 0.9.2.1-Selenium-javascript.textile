@@ -1,7 +1,7 @@
 </pre></code>
 <pre><code>
 
-#sendkeys & click
+# sendkeys & click
 
 
 
