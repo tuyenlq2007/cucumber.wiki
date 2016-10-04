@@ -1,4 +1,6 @@
 COCURRENCY
+<pre><code>
+
 
 	#new thread
 	#thr = Thread.new { puts "Whats the big deal" }
@@ -18,3 +20,6 @@ COCURRENCY
 	
 	############
 	puts "####new######"
+
+</pre></code>
+
