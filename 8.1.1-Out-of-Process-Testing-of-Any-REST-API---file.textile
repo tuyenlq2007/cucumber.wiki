@@ -33,14 +33,18 @@ run FruitApp
 
 
 #fruits.json
+
 <pre><code>
+
 [{"name":"banana","color":"yellow"},{"name":"strawberry","color":"red"}]
 
 </pre></code>
 
 
 #Gemfile
+
 <pre><code>
+
 source 'http://rubygems.org'
 
 gem 'sinatra', '1.3.2'
