@@ -25,6 +25,11 @@ Link to download AutoItX3.dll
 
 AutoIT Script with Ruby
 ----------------------------------------------------
+
+<pre><code>
+
+
+
 require "au3"
   #Run notepad
 pid=AutoItX3.run("notepad.exe")
@@ -46,6 +51,10 @@ AutoItX3.mouse_click(239,247)
 sleep 2.0
        #Click the Close button in notepad.
 AutoItX3.mouse_click(1219, 226)
+
+</pre></code>
+
+
 ---------------------------------------------------------------------
 
 •Save the above code as “auto1.rb”.
@@ -56,6 +65,12 @@ AutoItX3 script help:
 For any AutoItX3 ruby commands please visit below website
 http://www.ruby-doc.org/gems/docs/a/au3-0.1.1/AutoItX3/Control.html
 
+<pre><code>
+
+
 require "win32/api"
 MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
 MessageBox.call(0, "Text here", "title here", 0)
+
+</pre></code>
+
