@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 WebDriver driver = new RemoteWebDriver(new URL(
 				"http://localhost:4444/wd/hub"), DesiredCapabilities.firefox());
 
@@ -6,3 +9,7 @@ WebDriver driver = new RemoteWebDriver(new URL(
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		WebElement element = driver.findElement(By.xpath("//input[contains(@id,'lst-ib')]"));
 		js.executeScript("arguments[0].setAttribute('autocomplete', 'on')",element);
+
+</pre></code>
+<pre><code>
+
