@@ -1,3 +1,6 @@
+
+<pre><code>
+
 Feature: Withdraw Fixed Amount
 	The "Withdraw Cash" menu contains several fixed amounts to
 	speed up transactions for users.
@@ -19,6 +22,9 @@ Examples:
 | 500 | "50" | $50 | 450 |
 | 501 | "100" | $100 | 400 |
 | 502 | "200" | $200 | 300 |
+
+</pre></code>
+<pre><code>
 
 
 
@@ -69,3 +75,7 @@ public class Test_Steps {
 	}
 	
 }
+
+</pre></code>
+
+
