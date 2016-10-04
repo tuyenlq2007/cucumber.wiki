@@ -1,3 +1,5 @@
+<pre><code>
+
 class Subject
   # extend Forwardable
 
@@ -148,3 +150,6 @@ fred.add_observer(tax_man)
 
 # Give Fred a raise
 fred.salary = 35_000
+
+</pre></code>
+
