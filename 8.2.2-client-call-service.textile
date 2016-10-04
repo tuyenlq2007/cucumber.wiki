@@ -1,5 +1,8 @@
 # Basic REST.
 # Most REST APIs will set semantic values in response.body and response.code.
+
+<pre><code>
+
 require "net/http"
 
 http = Net::HTTP.new("api.restsite.com")
@@ -7,10 +10,12 @@ http = Net::HTTP.new("api.restsite.com")
 request = Net::HTTP::Post.new("/users")
 request.set_form_data({"users[login]" => "quentin"})
 response = http.request(request)
-
+</pre></code>
 
 
 # Use nokogiri, hpricot, etc to parse response.body.
+
+<pre><code>
 
 request = Net::HTTP::Get.new("/users/1")
 response = http.request(request)
@@ -24,3 +29,5 @@ response = http.request(request)
 
 # request = Net::HTTP::Delete.new("/users/1")
 # response = http.request(request)
+
+</pre></code>
