@@ -1,3 +1,4 @@
+<pre><code>
 #---
 # Excerpted from "The Cucumber Book",
 # published by The Pragmatic Bookshelf.
@@ -14,8 +15,9 @@ Then /^the response should be JSON:$/ do |json|
   JSON.parse(@last_response.body).should == JSON.parse(json)
 end
 
+</pre></code>
 
-
+<pre><code>
 Feature: Fruit list
   In order to make a great smoothie
   I need some fruit.
@@ -57,3 +59,4 @@ Feature: Fruit list
 		  "updated_at": "2016-02-27T03:36:19Z"
 		}
       """
+</pre></code>
