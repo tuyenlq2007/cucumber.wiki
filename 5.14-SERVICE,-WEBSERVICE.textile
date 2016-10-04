@@ -1,5 +1,10 @@
 
 #http://webapps-for-beginners.rubymonstas.org/sinatra/params.html
+
+<pre><code>
+
+
+
 require 'sinatra'
 
 
@@ -22,3 +27,7 @@ post "/monstas" do
   $name = params["name"]    
   redirect "/name"
 end
+
+</pre></code>
+
+
