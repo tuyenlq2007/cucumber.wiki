@@ -2,7 +2,13 @@
 cd D:\java\selenium
 java -jar selenium-server-standalone-2.53.1.jar
 
+<pre><code>
+
+
 cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt || cucumber @rerun.txt --format html --out reports1.html
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -15,6 +21,9 @@ CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -84,6 +93,9 @@ Scenario: Get all Web table
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -199,6 +211,9 @@ When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 end
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -652,6 +667,9 @@ class Command
 		exec( "cmd.exe /C " << command)
 	end
 end
+
+
+</pre></code>
 
 
 
