@@ -1,3 +1,6 @@
+
+<pre><code>
+
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
@@ -10,6 +13,9 @@ Order=>{"xpath":".//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]"
 tableOrder=>{"xpath":".//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody"}
 GoogleWebTextJson=>{"id":"lst-ib1","xpath":"//input[@title='Search']","name":"q1"}
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -76,6 +82,9 @@ Scenario: Start up
 	Then browser 1 close
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -296,6 +305,9 @@ When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 end
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -945,6 +957,9 @@ class Command
 		exec( "cmd.exe /C " << command)
 	end
 end
+
+
+</pre></code>
 
 
 
