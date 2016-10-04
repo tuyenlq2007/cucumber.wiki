@@ -1,3 +1,6 @@
+
+<pre><code>
+
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
@@ -9,6 +12,9 @@ CHILDREN_CAPCOLOR1=>{"class_name":"k-item"}
 Order=>{"xpath":".//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]"}
 tableOrder=>{"xpath":".//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody"}
 GoogleWebTextJson=>{"id":"lst-ib1","name":"q1","xpath":"//input[@title='Search']"}
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -84,6 +90,9 @@ Feature: bank_sel_compound
 	
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -307,6 +316,9 @@ When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -1002,6 +1014,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 
@@ -1013,6 +1028,9 @@ end
 Given /^not verify browser (\d+) navigate_to "(.*?)"$/ do |driver, url|	
 	$sel.notverify_navigate_to(driver.to_i, url)
 end
+
+
+</pre></code>
 
 
 
