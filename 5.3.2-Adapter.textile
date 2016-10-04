@@ -1,3 +1,5 @@
+<pre><code>
+
 package com.practice.tdd;
 
 public interface Adapter {
@@ -38,3 +40,5 @@ public class Test {
 		UsingSocket d1 = new UsingSocket(adap);
 	}
 }
+</pre></code>
+
