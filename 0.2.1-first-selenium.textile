@@ -1,7 +1,13 @@
+</pre></code>
+<pre><code>
+
 #repository.properties
 GoogleWebText=>name==q
 CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header span.k-dropdown-wrap.k-state-default
 CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
+
+</pre></code>
+<pre><code>
 
 
 #encoding: utf-8
@@ -47,6 +53,9 @@ Scenario: Dropdownlist
 Scenario: Suite tear down
     Then close
 
+
+</pre></code>
+<pre><code>
 
 
 #encoding: utf-8
@@ -216,3 +225,6 @@ class Properties
     return properties
   end
 end
+</pre></code>
+<pre><code>
+
