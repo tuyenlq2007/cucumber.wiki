@@ -1,4 +1,7 @@
 
+</pre></code>
+<pre><code>
+
 
 driver = Selenium::WebDriver.for :firefox
 driver.navigate.to "http://demos.telerik.com/kendo-ui/dropdownlist/index"
@@ -6,3 +9,8 @@ element = driver.find_element(:css, "#main div#exampleWrap div#example div#cap-v
 element.click
 driver.action.key_down(:shift).perform
 #driver.action.key_up(:shift).perform
+
+
+</pre></code>
+<pre><code>
+
