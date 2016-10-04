@@ -13,6 +13,9 @@ try below code
 
 http://3qilabs.com/watir-autoit-and-file-downloads/
 
+<pre><code>
+
+
 # #require "win32/api"
 # #MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
 # #MessageBox.call(0, "Text here", "title here", 0)
@@ -61,3 +64,6 @@ require 'Watir'
 require 'win32ole'
 ai = WIN32OLE.new("AutoItX3.Control")
 ai.WinActivate("Untitled")
+
+</pre></code>
+
