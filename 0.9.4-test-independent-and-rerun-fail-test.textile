@@ -1,8 +1,20 @@
+</pre></code>
+<pre><code>
+
 cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt
 cucumber @rerun.txt --format html --out reports1.html
+</pre></code>
+
+
 
 Run if fail automatically rerun
+
+<pre><code>
+
 cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt || cucumber @rerun.txt --format html --out reports1.html
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#bank_sel_compound.properties
@@ -13,6 +25,9 @@ CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#bank_sel_compound.feature
@@ -81,6 +96,9 @@ Scenario: Get all Web table
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -193,6 +211,9 @@ end
 When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -644,6 +665,9 @@ class Command
 	end
 end
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#repeat_steps.rb
@@ -679,6 +703,10 @@ Given /^browser (\d+) do open "(.*?)" click "(.*?)" select dropdown list "(.*?)"
 	steps "When browser #{driver} selectDropdownlistByValue " << '"' << "#{dropdownlist}" << '"' <<" value " << '"' << "#{value}" << '"'	
 end
 
+</pre></code>
+<pre><code>
+
+
 ##########################################################################################################################
 													#notverify_steps.rb
 ##########################################################################################################################
@@ -687,6 +715,9 @@ end
 Given /^not verify browser (\d+) navigate_to "(.*?)"$/ do |driver, url|	
 	$sel.notverify_navigate_to(driver.to_i, url)
 end
+
+
+</pre></code>
 
 
 
