@@ -1,3 +1,5 @@
+<pre><code>
+
 #:::::::::::::::::::::::::::::::::::::::::
 #Synchronizing Access to an Object
 #Thread mutex keep log
@@ -54,4 +56,6 @@ a.join
 b.join
 p list
 #:::::::::::::::::::::::::::::::::::::::::
+
+</pre></code>
 
