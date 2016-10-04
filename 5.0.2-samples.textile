@@ -1,4 +1,7 @@
- #sample.rb
+ <pre><code>
+
+
+#sample.rb
  BEGIN {
    puts "Initializing Ruby Program"
  }
@@ -190,3 +193,7 @@ puts "\a"
 puts "123new789".chop!
 
 puts "####new######"
+
+</pre></code>
+
+
