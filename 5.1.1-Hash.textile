@@ -1,3 +1,7 @@
+<pre><code>
+
+
+
 # create a mapping of state to abbreviation
 states = {
   'Oregon' => 'OR',
@@ -64,3 +68,7 @@ end
 city = cities['TX']
 city ||= 'Does Not Exist'
 puts "The city for the state 'TX' is: #{city}"
+
+</pre></code>
+
+
