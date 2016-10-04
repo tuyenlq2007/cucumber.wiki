@@ -2,6 +2,9 @@ SYNTAX & ASSIGNMENT
 
 http://learnrubythehardway.org/book/ex37.html
 
+<pre><code>
+
+
 #puts x #=>undefined local variable or method `x' for main:Object (NameError)
 
 puts :steve
@@ -150,4 +153,6 @@ end
 	a[2]='dfg'
 	p a[1],a[2]
 	####
+</pre></code>
+
 	
