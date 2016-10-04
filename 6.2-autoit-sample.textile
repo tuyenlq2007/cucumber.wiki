@@ -1,3 +1,6 @@
+<pre><code>
+
+
 # #require "win32/api"
 # #MessageBox = Win32::API.new("MessageBox", 'LPPI', 'I', "user32")
 # #MessageBox.call(0, "Text here", "title here", 0)
@@ -365,4 +368,5 @@ p winlist[0][1]
  end
 
 
- 
+ </pre></code>
+
