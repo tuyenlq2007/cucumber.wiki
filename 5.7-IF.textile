@@ -5,6 +5,9 @@ Use &&/|| for boolean expressions, and/or for control flow. (Rule of thumb: If y
 not	Logical negation
 or and	Logical composition
 
+<pre><code>
+
+
 puts (1==1) and (1==2)	#	=> true
 puts ((1==1) and (1==2))#	=> false
 puts (1==1) && (1==2)	#	=> false
@@ -36,3 +39,6 @@ if name.nil?
 else
     puts "Your name is #{name}"
 end
+
+</pre></code>
+
