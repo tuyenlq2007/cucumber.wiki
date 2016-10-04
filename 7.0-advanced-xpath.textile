@@ -19,6 +19,7 @@ xpath=//tr[2]/child::th[1]
 </pre></code>
 
 #last child
+
 <pre><code>
 xpath=//tr[2]/child::th[last()]
 </pre></code>
