@@ -1,3 +1,4 @@
+<pre><code>
 #---fruit_aoo.rb
 # Excerpted from "The Cucumber Book",
 # published by The Pragmatic Bookshelf.
@@ -20,17 +21,26 @@ class FruitApp < Sinatra::Base
 	[{"name"=>"banana", “color”=>"yellow"}, {"name"=>"strawberry", “color”=>"red"}].to_json
   end
 end
+</pre></code>
 
 
 #config.ru
+<pre><code>
 require File.dirname(__FILE__) + '/fruit_app'
 run FruitApp
+</pre></code>
+
 
 
 #fruits.json
+<pre><code>
 [{"name":"banana","color":"yellow"},{"name":"strawberry","color":"red"}]
 
+</pre></code>
+
+
 #Gemfile
+<pre><code>
 source 'http://rubygems.org'
 
 gem 'sinatra', '1.3.2'
@@ -42,9 +52,10 @@ group :test do
   gem 'httparty', '0.8.3'
   gem 'childprocess', '0.3.4'
 end
+</pre></code>
 
 
-
+<pre><code>
 #####CUCUMBER#################################
 #---rnv.rb
 # Excerpted from "The Cucumber Book",
@@ -74,13 +85,14 @@ end
 at_exit do
   server.stop
 end
-
+</pre></code>
 
 
 
 
 #---fruit_list.feature
 
+<pre><code>
 Feature: Fruit list
   In order to make a great smoothie
   I need some fruit.
@@ -98,10 +110,10 @@ Feature: Fruit list
         {"name": "strawberry", "color": "red"}
       ]
       """
+</pre></code>
 
 
-
-
+<pre><code>
 #---rest_steps.rb
 # Excerpted from "The Cucumber Book",
 # published by The Pragmatic Bookshelf.
@@ -117,10 +129,10 @@ end
 Then /^the response should be JSON:$/ do |json|
   JSON.parse(@last_response.body).should == JSON.parse(json)
 end
+</pre></code>
 
 
-
-
+<pre><code>
 #---fruit_steps.rb
 # Excerpted from "The Cucumber Book",
 # published by The Pragmatic Bookshelf.
@@ -135,5 +147,5 @@ Given /^the system knows about the following fruit:$/ do |fruits|
   end
 end
 
-
+</pre></code>
 
