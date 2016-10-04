@@ -1,3 +1,6 @@
+<pre><code>
+
+
 
 module SomeModule
 	module InnerModule
@@ -48,3 +51,7 @@ employee = SomeModule::InnerModule::Employee.new("Tuyen", "100")
 puts employee.get_salary
 puts employee.get_name
 puts employee.get_class_variable
+
+</pre></code>
+
+
