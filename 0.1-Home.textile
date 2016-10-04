@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 Feature: Withdraw Fixed Amount
 	The "Withdraw Cash" menu contains several fixed amounts to
 	speed up transactions for users.
@@ -42,6 +45,9 @@ Examples:
 | 501 | "100" | $100 | 400 |
 | 502 | "200" | $200 | 300 |
 
+</pre></code>
+<pre><code>
+
 	
 package org.cumber;
 
@@ -64,6 +70,9 @@ import cucumber.api.junit.Cucumber;
 public class TestRunner {
 
 }
+
+</pre></code>
+<pre><code>
 
 
 package stepDefinition;
@@ -149,6 +158,9 @@ public class Test_Steps {
 
 	}
 }
+
+</pre></code>
+<pre><code>
 
 
 
@@ -244,6 +256,9 @@ public class Test_Steps2 {
 
 
 
+</pre></code>
+<pre><code>
+
 
 package org.cumber;
 
@@ -281,3 +296,6 @@ public class BrowserDriver {
 		}
 	}
 }
+</pre></code>
+<pre><code>
+
