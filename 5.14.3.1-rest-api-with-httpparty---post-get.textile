@@ -1,3 +1,5 @@
+<pre><code>
+
 # Ruby Uno Server
 require 'sinatra' 
 require 'json' 
@@ -51,6 +53,9 @@ class UnoServer
 end
 
 uno = UnoServer.new 
+</pre></code>
+
+<pre><code>
 
 ###### Sinatra Part ###### 
 #uno-server.rb
@@ -94,10 +99,12 @@ post '/deal' do
   return_message.to_json 
 end
 
+</pre></code>
 
 
 
 
+<pre><code>
 
 
 # Ruby Uno Client 
@@ -143,6 +150,7 @@ class UnoClient
   end 
 
 end
+</pre></code>
 
 
 
@@ -152,6 +160,7 @@ end
 
 
 
+<pre><code>
 
 
 ###################################################
@@ -182,3 +191,5 @@ end
 # # {"cards":["4-heart","6-heart","2-spade","8-club","ace-heart"]}
 	alice_uno.get_cards
 # # {"cards":["4-club","7-club","3-club","king-heart","jack-club"]}
+</pre></code>
+
