@@ -1,3 +1,5 @@
+<pre><code>
+
 require 'singleton'
 
 class SimpleLogger
@@ -38,3 +40,5 @@ end
  puts logger2.level
  logger2.error('HAL-9000 malfunction, take emergency action!')
  
+</pre></code>
+
