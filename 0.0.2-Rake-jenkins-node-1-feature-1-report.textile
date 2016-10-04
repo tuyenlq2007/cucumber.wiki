@@ -1,4 +1,7 @@
 #C:\Ruby23-x64\rakesample.rb
+</pre></code>
+<pre><code>
+
 require 'rubygems'
 require 'cucumber'
 require 'cucumber/rake/task'
@@ -7,6 +10,9 @@ require 'cucumber/rake/task'
 Cucumber::Rake::Task.new(:features) do |t|
 	t.cucumber_opts = "features/adding.feature --format json --out C:\\Users\\tuyen.lq\\.jenkins\\workspace\\rakesample\\reports.json"
 end
+
+</pre></code>
+<pre><code>
 
 
 
