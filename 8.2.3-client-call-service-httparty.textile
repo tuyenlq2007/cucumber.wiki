@@ -1,6 +1,6 @@
-#http://blog.teamtreehouse.com/its-time-to-httparty
+http://blog.teamtreehouse.com/its-time-to-httparty
 
-
+<pre><code>
 require 'httparty'
 
 
@@ -14,3 +14,4 @@ require 'httparty'
 
   
 puts response.body
+</pre></code>
