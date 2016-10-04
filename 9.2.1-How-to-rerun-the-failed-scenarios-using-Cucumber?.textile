@@ -1,9 +1,9 @@
 
 Run Cucumber with rerun formatter:
 
-
+<pre><code>
 cucumber features/bank_sel_compound.feature --format html --out reports.html -f pretty -f rerun --out rerun.txt
-
+</pre></code>
 
 It will output locations of all failed scenarios to this file.
 
