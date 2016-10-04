@@ -1,4 +1,6 @@
 FILE IO
+<pre><code>
+
 
 	####open and read file#########
 	puts open('rb.txt',mode="r").read
@@ -16,4 +18,6 @@ FILE IO
 	IO.write("rb.txt", "0123456789", 20)
 	####write at end###########
 	File.open("rb.txt", 'a') {|f| f.write("1234567890") }
+</pre></code>
+
 	
