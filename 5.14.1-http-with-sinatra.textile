@@ -1,5 +1,10 @@
 
 #http://webapps-for-beginners.rubymonstas.org/sinatra/params.html
+
+<pre><code>
+
+
+
 require 'sinatra'
 
 before do
@@ -64,3 +69,8 @@ get '/throw/:type' do
 		"Ouch; #{computer_throw} beats #{player_throw}. Better luck next time!"
 	end
 end
+
+
+</pre></code>
+
+
