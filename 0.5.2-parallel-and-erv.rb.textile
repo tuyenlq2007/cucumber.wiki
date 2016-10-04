@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 #env.rb
 ####IMPLEMENTATION#######
 require "selenium-webdriver"
@@ -286,6 +289,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 #encoding: utf-8
@@ -371,6 +377,9 @@ When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 end
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -463,6 +472,9 @@ Scenario: Watir Deposit 2nd browser
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 #watir.properties
@@ -474,6 +486,9 @@ tableOrder=>css==#main div#exampleWrap div#example div#grid.k-grid.k-widget div.
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 
@@ -484,3 +499,7 @@ CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+</pre></code>
+<pre><code>
+
