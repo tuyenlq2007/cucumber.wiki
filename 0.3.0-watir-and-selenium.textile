@@ -1,7 +1,13 @@
+</pre></code>
+<pre><code>
+
 #watir.properties
 GoogleWebText=>name==q
 GoogleWebbutton=>name==btnG
 
+
+</pre></code>
+<pre><code>
 
 
 #repository.properties
@@ -12,6 +18,9 @@ CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
 
+
+</pre></code>
+<pre><code>
 
 
 #encoding: utf-8
@@ -287,6 +296,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 #encoding: utf-8
@@ -350,3 +362,8 @@ Scenario: Watir Deposit
 	
 # Scenario: Suite tear down
     # Then close
+
+
+</pre></code>
+<pre><code>
+
