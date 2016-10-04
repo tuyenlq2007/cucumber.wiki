@@ -12,6 +12,9 @@ but the SizedQueue variant has a maximum size. If the queue is already at its ma
 size, then the method for adding a value to the queue will block until the consumer
 thread removes a value from the queue.
 
+<pre><code>
+
+
 #producer/consumer
 
 
@@ -112,3 +115,6 @@ injector = lambda {|total,x| total+x }
 p mapper[2]
 p injector[2,3]
 p a.conject(0, mapper, injector)
+
+</pre></code>
+
