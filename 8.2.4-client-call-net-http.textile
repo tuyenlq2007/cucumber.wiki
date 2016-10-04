@@ -1,3 +1,5 @@
+<pre><code>
+
 require 'net/http'
 
 url = URI.parse('http://www.rubyinside.com/test.cgi')
@@ -7,3 +9,5 @@ Net::HTTP.start(url.host, url.port) do |http|
   req.set_form_data({ 'name' => 'David', 'age' => '24' })
   puts http.request(req).body
 end
+
+</pre></code>
