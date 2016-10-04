@@ -1,6 +1,14 @@
+</pre></code>
+<pre><code>
+
 # require 'capybara'
 # session = Capybara::Session.new(:selenium)
 # session.visit('http://www.google.com')
 # session.fill_in('q', :with => 'Capybara')
 # session.click_button('Search')
 # expect(session).to have_content('Capybara')
+
+
+</pre></code>
+<pre><code>
+
