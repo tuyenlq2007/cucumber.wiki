@@ -1,3 +1,5 @@
+<pre><code>
+
 
 class BankAccount
   attr_reader :balance
@@ -45,3 +47,5 @@ protection_proxy = BankAccountProxy.new(account)
 protection_proxy.deposit(50)
 protection_proxy.withdraw(10)
 puts protection_proxy.balance
+</pre></code>
+
