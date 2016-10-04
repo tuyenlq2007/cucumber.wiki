@@ -1,35 +1,60 @@
 https://docs.oracle.com/javase/tutorial/jaxp/xslt/xpath.html
 
 #xpath match
+
+<pre><code>
 xpath=//th[contains(text(),'Wed') and contains(text(),'6')]
+</pre></code>
 #following
+<pre><code>
 xpath=//th[contains(text(),'Wed') and contains(text(),'6')]/following::th
+</pre></code>
 #child
+<pre><code>
 xpath=//tr[2]/child::th[1]
+</pre></code>
 #last child
+<pre><code>
 xpath=//tr[2]/child::th[last()]
+</pre></code>
 #parent ancestor
+<pre><code>
 xpath=//tr[2]/ancestor::thead
+</pre></code>
 #parent
+<pre><code>
 xpath=//tr[2]/parent::thead
 xpath=//tr[2]/..
 xpath=//tr[2]/parent::*
+</pre></code>
 #sibling
+<pre><code>
 xpath=//th[contains(text(),'Wed') and contains(text(),'6')]/following-sibling::th
+</pre></code>
 #value = , > , 
 ##<td>
 ##<span>11</span>
 ##</td>
+<pre><code>
 xpath=//td[span=11]
 xpath=//span[.=11]
-#position < 
+</pre></code>
+#position <
+<pre><code> 
 xpath=//tr[2]/th[position()<4]
+</pre></code>
 #attribute Selects all the title elements that have a "lang" attribute with a value of "en"
+<pre><code>
 //title[@lang='en']	
+</pre></code>
 #Selects first node having attributes that are named data-level
+<pre><code>
 xpath=//tr[@data-level]
+</pre></code>
 #select 3rd node having attribute data-level
+<pre><code>
 xpath=//tr[@data-level][3]
+</pre></code>
 
 #Functions in conditions
 
@@ -73,28 +98,32 @@ sum(XPATH): the sum of an XPATH specification, where text is treated as numbers.
 floor(numb), ceiling(numb), round(numb): rounding.
 
 #string-length
+<pre><code>
 xpath=//td[string-length(text())<4]
-
+</pre></code>
 #substring-after
 #<td role="gridcell" style="background-color: transparent;">VP, Engineering</td>
+<pre><code>
 xpath=//td[substring-after(text(),'VP, ')='Engineering']
-
+</pre></code>
 
 #how can we find elements using xpath without tag name?
 *[contains
+<pre><code>
 xpath=//div[3]/div[2]/div/div/h4[2]/following::*[contains(@class,'k-widget k-dropdown k-header')]
-
+</pre></code>
 
 #find xpath with child condition
-
+<pre><code>
 xpath=//*[text()='Ana Trujillo']/parent::td
-
+</pre></code>
 
 #find xpath with text()
-
+<pre><code>
 //div/span[contain(text(),'Trades')]
 
 //div/span[contain(.,'Trades')]
 
 
 //a[text()[contains(.,'Per')]]
+</pre></code>
