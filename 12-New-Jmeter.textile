@@ -1,3 +1,10 @@
+
+
+<pre><code>
+
+
+
+
 ##########################################################################################################################
 													#bank_sel_compound.feature
 ##########################################################################################################################
@@ -70,6 +77,9 @@ Scenario: Selenium Suite set up	browser 1
 	# Then browser 1 close
 	
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -297,6 +307,9 @@ end
 When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -758,6 +771,9 @@ class Command
 	end
 end
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#bank_sel_compound.properties
@@ -769,3 +785,7 @@ CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+</pre></code>
+
+
