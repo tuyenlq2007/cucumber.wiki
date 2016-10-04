@@ -3,6 +3,10 @@ D:\java\selenium>java -jar selenium-server-standalone-2.53.1.jar
 cucumber features/bank_sel_compound.feature --format html --out reports.html
 
 
+<pre><code>
+
+
+
 ##########################################################################################################################
 													#bank_sel_compound.properties
 ##########################################################################################################################
@@ -14,6 +18,9 @@ CHILDREN_CAPCOLOR1=>{"class_name":"k-item"}
 Order=>{"xpath":".//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]"}
 tableOrder=>{"xpath":".//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody"}
 GoogleWebTextJson=>{"id":"lst-ib1","xpath":"//input[@title='Search']","name":"q"}
+
+</pre></code>
+<pre><code>
 
 
 
@@ -669,6 +676,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -900,6 +910,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -976,5 +989,7 @@ Feature: bank_sel_compound
 
 
 
+
+</pre></code>
 
 
