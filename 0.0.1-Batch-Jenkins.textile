@@ -4,4 +4,12 @@ Execute Windows Batch Command
 
 cd C:\Ruby22-x64\cucumbertest\suit1
 
+</pre></code>
+<pre><code>
+
+
 C:\Ruby22-x64\bin\cucumber.bat features/bank_sel_compound.feature --format html --out reports.html
+
+</pre></code>
+<pre><code>
+
