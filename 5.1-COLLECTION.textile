@@ -1,6 +1,10 @@
 COLLECTION
 
 Hashes
+<pre><code>
+
+
+
 #create hash as symbol
 	h = {a: a, b: b}
 	p h[:a]
@@ -34,8 +38,15 @@ h = {:new => "old"}
 x='new'
 puts h[x.to_sym]
 
+</pre></code>
+
+
 
 Arrays
+<pre><code>
+
+
+
 ######array###########
 ary = [  "fred", 10, 3.14, "This is a string", "last element", ]
 ary<<10
@@ -48,20 +59,44 @@ end
 	p (1..10).sort { |a, b| b <=> a }  #=> [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 	p ["a", "c", "b"].sort
 
+</pre></code>
+
+
 
 
 sort will not modify the original array whereas sort! will
 ('!' is the bang method in ruby, it will replace the existing value)
 For example:
 
+<pre><code>
+
+
+
 a = [4,3,2,5,1] 
 a.sort # => [1,2,3,4,5] 
+
+</pre></code>
+
+
+
 a is still [4,3,2,5,1]
 where as
 
+<pre><code>
+
+
+
 a = [4,3,2,5,1]
 a.sort! # => [1,2,3,4,5]
+</pre></code>
+
+
+
 a is now [1,2,3,4,5]
+
+<pre><code>
+
+
 
 #sort_by using for condition and increase performance
 
@@ -70,11 +105,18 @@ p %w{apple pear fig}.sort { |word| word.length}
 
 #should
 p %w{apple pear fig}.sort_by { |word| word.length}
+</pre></code>
+
+
 
 
 
 
 Struct
+<pre><code>
+
+
+
 ##Struct#######
 	customer = Struct.new(:name, :address, :zip)
 	joe = customer.new("Joe Smith", "123 Maple, Anytown NC", 12345)
@@ -85,13 +127,24 @@ Struct
 	p joe.name   #=> "Luke"
 	p joe.zip    #=> "90210"
 	p joe[:zip]    #=> "90210"
+</pre></code>
+
+
 	
 OpenStruct
 Ranges
 
+<pre><code>
+
+
+
 	#Range
 	a = (-5..-1).to_a 
 	p a
+
+</pre></code>
+
+
 	
 Set
 Rinda (for Tuples)
