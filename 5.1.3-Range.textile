@@ -1,3 +1,6 @@
+<pre><code>
+
+
 
 i=1
 if (0..2).include?(i)
@@ -16,3 +19,7 @@ end
 (10..15).each do |n|
    print n, ' '
 end
+
+</pre></code>
+
+
