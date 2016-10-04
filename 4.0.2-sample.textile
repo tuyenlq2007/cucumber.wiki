@@ -1,3 +1,6 @@
+<pre><code>
+
+
 #encoding: utf-8
 #first.feature
 Feature: Showcase the simplest possible Cucumber scenario
@@ -32,6 +35,12 @@ Scenario: Renaming headers
 	| color | model |
 	| rust | Camaro |
 	| blue | Gremlin |
+
+</pre></code>
+
+
+<pre><code>
+
 
 
 #encoding: utf-8
@@ -99,3 +108,7 @@ Then /^I should see the following cars:$/ do |table|
 table.map_headers! 'color' => 'colour'
 table.diff! @cars
 end
+
+</pre></code>
+
+
