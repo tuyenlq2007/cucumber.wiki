@@ -1,3 +1,5 @@
+<pre><code>
+
 
 #:::::::::::::::::::::::::::::::::::::::::
 #measure ruby code
@@ -14,3 +16,6 @@ Benchmark.bm do |x|
   x.report { 1.upto(n) do ; a = "1"; end }
 end
 #:::::::::::::::::::::::::::::::::::::::::
+
+</pre></code>
+
