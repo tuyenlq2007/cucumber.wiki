@@ -7,11 +7,13 @@ xpath=//th[contains(text(),'Wed') and contains(text(),'6')]
 </pre></code>
 
 #following
+
 <pre><code>
 xpath=//th[contains(text(),'Wed') and contains(text(),'6')]/following::th
 </pre></code>
 
 #child
+
 <pre><code>
 xpath=//tr[2]/child::th[1]
 </pre></code>
