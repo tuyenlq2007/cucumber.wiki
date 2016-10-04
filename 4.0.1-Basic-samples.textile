@@ -1,3 +1,6 @@
+<pre><code>
+
+
 #encoding: utf-8
 require 'watir-webdriver'
 #require 'colorize'
@@ -52,8 +55,14 @@ browser.close
 end
 
 
+</pre></code>
 
 
+
+
+
+
+<pre><code>
 
 
 
@@ -79,3 +88,7 @@ Scenario: Register On Guru99 Demopage with valid email
 	Given I am on the Guru99 homepage
 	When enter details for Register
 	Then login details shown
+
+</pre></code>
+
+
