@@ -1,3 +1,5 @@
+<pre><code>
+
 ##########for#################
 for i in 0..4
   puts i
@@ -39,4 +41,6 @@ while $i < $num  do
    puts("Inside the loop i = #$i" )
    $i +=1
 end
+
+</pre></code>
 
