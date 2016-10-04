@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 ##########################################################################################################################
 													#bank_sel.feature
 ##########################################################################################################################
@@ -69,6 +72,9 @@ Scenario: GetWebtableCells
  Scenario: Suite tear down
     Then browser 1 close	 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -201,6 +207,9 @@ end
 When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -603,6 +612,9 @@ class File
 	end
 end
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#selenium.properties
@@ -618,6 +630,9 @@ tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -632,6 +647,9 @@ tableOrder=>css==#main div#exampleWrap div#example div#grid.k-grid.k-widget div.
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -695,6 +713,9 @@ Scenario: Watir Dropdownlist
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -768,6 +789,9 @@ Scenario: GetWebtableCells
 	
  Scenario: Suite tear down
     Then browser 1 close	 
+
+</pre></code>
+<pre><code>
 
 
 
