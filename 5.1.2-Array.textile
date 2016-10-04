@@ -1,3 +1,7 @@
+<pre><code>
+
+
+
 ten_things = "Apples Oranges Crows Telephone Light Sugar"
 
 puts "Wait there are not 10 things in that list. Let's fix that."
@@ -23,3 +27,7 @@ puts stuff[-1] # whoa! fancy
 puts stuff.pop()
 puts stuff.join(' ')
 puts stuff[3..5].join("#")
+
+</pre></code>
+
+
