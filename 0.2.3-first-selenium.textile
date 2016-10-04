@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 #repository.properties
 GoogleWebText=>name==q
 CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header span.k-dropdown-wrap.k-state-default
@@ -6,6 +9,9 @@ CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -70,6 +76,9 @@ Scenario: Suite tear down
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -287,3 +296,6 @@ class Properties
     return properties
   end
 end
+</pre></code>
+<pre><code>
+
