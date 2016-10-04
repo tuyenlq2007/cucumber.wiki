@@ -81,42 +81,71 @@ xpath=//tr[@data-level][3]
 #Functions in conditions
 
 [...] - apply a condition to a pattern.
+
 child::*[2] - second child of context node.
+
 child::*[@name and @address] - children with name and address attributes.
-Example: preceeding-sibling::*[position()=1] (or preceeding-sibling::*[1]) matches the node before the current one. Preceding indices count up as one moves back.
+
+Example: preceeding-sibling::*[position()=1] (or preceeding-sibling::*[1]) matches the node before the current one. 
+
+Preceding indices count up as one moves back.
+
 Example: following-sibling::*[position()=1] (or following-sibling::*[1]) matches the node following the current one at the same level.
+
 Example: child::*[count(@*)=2]: matches all children with exactly two attributes!
+
 Lots more functions available:
 
 #Math: +,-,*,/,mod, sum(pattern), floor(number), ceiling(number), round(number), etc.
+
 Type conversion: string(thing), number(thing)
+
 String: starts-with(string,prefix), contains(string,pattern), string-length(string), etc.
+
 Logic: not(bool), and, or.
+
 Comparison: =, !=, &gt;, &gt;=, &lt;, &lt;=. (yes, you must escape > and <).
 
 #XPATH shorthands:
 
 . means self::node()
+
 .. means parent::node()
+
 // means /descendant-or-self::node()/
+
 foo/bar is the same as foo/child::bar
+
 foo//bar is the same as foo/descendant-or-self::bar.
+
 @thing is the same as attribute::thing.
 
 
 
 #Advanced XPATH functions
+
 https://examples.javacodegeeks.com/core-java/xml/xpath/xpath-substring-example/
+
 string functions
+
 string(XPATH): string value of first match to XPATH in document order.
+
 substring-before(string, pattern): returns the substring of string before the pattern appears.
+
 substring-after(string, pattern): returns the substring of string after the pattern appears.
+
 substring(string, length,start): returns the substring of string starting at start, with length length.
+
 string-length(string): the length of the string, in characters.
+
 starts-with(string1, string2): true if string1 starts with string2.
+
 numeric functions
+
 number(XPATH): numeric value of first match to XPATH in document order.
+
 sum(XPATH): the sum of an XPATH specification, where text is treated as numbers. All matches are summed.
+
 floor(numb), ceiling(numb), round(numb): rounding.
 
 #string-length
@@ -124,7 +153,9 @@ floor(numb), ceiling(numb), round(numb): rounding.
 <pre><code>
 xpath=//td[string-length(text())<4]
 </pre></code>
+
 #substring-after
+
 #<td role="gridcell" style="background-color: transparent;">VP, Engineering</td>
 
 <pre><code>
@@ -132,6 +163,7 @@ xpath=//td[substring-after(text(),'VP, ')='Engineering']
 </pre></code>
 
 #how can we find elements using xpath without tag name?
+
 *[contains
 
 <pre><code>
