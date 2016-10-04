@@ -1,9 +1,15 @@
+</pre></code>
+<pre><code>
+
 #watir.properties
 GoogleWebText=>name==q
 GoogleWebbutton=>name==btnG
 CAPCOLOR=>class==k-dropdown-wrap k-state-default
 CHILDREN_CAPCOLOR=>class==k-dropdown-wrap k-state-default
 tableOrder=>css==#main div#exampleWrap div#example div#grid.k-grid.k-widget div.k-grid-content.k-auto-scrollable table
+
+</pre></code>
+<pre><code>
 
 #repository.properties
 GoogleWebText=>name==q
@@ -13,6 +19,9 @@ CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
 
+
+</pre></code>
+<pre><code>
 
 #env.rb
 ####IMPLEMENTATION#######
@@ -354,6 +363,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 #encoding: utf-8
 #bank_steps.rb
@@ -456,6 +468,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 #encoding: utf-8
@@ -517,6 +532,9 @@ Scenario: Watir Dropdownlist
 
 
 
+</pre></code>
+<pre><code>
+
 
 #encoding: utf-8
 #bank_sel.feature
@@ -565,4 +583,7 @@ Scenario: GetWebtableCells
     Then browser 1 close	 
 
 
+
+</pre></code>
+<pre><code>
 
