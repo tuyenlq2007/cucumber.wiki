@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 #repository.properties
 GoogleWebText=>name==q
 CAPCOLOR=>css==#main div#exampleWrap div#example div#cap-view.demo-section.k-content span.k-widget.k-dropdown.k-header span.k-dropdown-wrap.k-state-default
@@ -5,6 +8,9 @@ CHILDREN_CAPCOLOR=>xpath==//*[@id='color_listbox']/child::li
 CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
+
+</pre></code>
+<pre><code>
 
 
 #watir.properties
@@ -14,6 +20,9 @@ CAPCOLOR=>class==k-dropdown-wrap k-state-default
 CHILDREN_CAPCOLOR=>class==k-dropdown-wrap k-state-default
 tableOrder=>css==#main div#exampleWrap div#example div#grid.k-grid.k-widget div.k-grid-content.k-auto-scrollable table
 
+
+</pre></code>
+<pre><code>
 
 
 #encoding: utf-8
@@ -103,6 +112,9 @@ Scenario: Watir Deposit 2nd browser
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -470,6 +482,9 @@ end
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 
