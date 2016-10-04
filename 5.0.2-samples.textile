@@ -60,6 +60,7 @@ Customer.do()
 # end
 
 #######Condition ?##############################
+
 #(condition) ? (result if condition is true) : (result if condition is false)  
 (1==1) ? (puts "True Condition") : (puts "false Condition")  
 
