@@ -1,6 +1,12 @@
+<pre><code>
+
 
 exec("cmd.exe /C " << "C:\\IronPython2.7\\ipy.exe D:\\python\\sample\\iron.py C:\\Intel\\foo1.xls Sheet1 Sheet2")
 
+</pre></code>
+
+
+<pre><code>
 
 
 #ironPython file D:\python\sample\iron.py
@@ -80,3 +86,6 @@ if __name__ == "__main__":
     print sys.argv[1]
     common = ExcelHandle()
     common.compareTowExcel(sys.argv[1], sys.argv[2], sys.argv[3])
+
+</pre></code>
+
