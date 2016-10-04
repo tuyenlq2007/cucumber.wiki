@@ -1,4 +1,5 @@
 		//http://www.qaautomationsimplified.com/selenium/bring-auto-sync-magic-protractor-selenium-java/
+<pre><code>
 		WebDriver driver = new RemoteWebDriver(new URL(
 				"http://localhost:4444/wd/hub"), DesiredCapabilities.firefox());
 
@@ -7,3 +8,4 @@
 		driver.manage().timeouts().setScriptTimeout(60, TimeUnit.SECONDS);
 		js.executeAsyncScript("var callback=arguments[arguments.length-1];"+" if (!window.angular) { throw new Error('angular could not be found on the window');}if (angular.getTestability) {angular.getTestability(angular.element(document.body)).whenStable(callback); } else { if (!angular.element(angular.element(document.body)).injector()) { throw new Error('root element (' + 'body' + ') has no injector.' +' this may mean it is not inside ng-app.'); }}"+"angular.element(document.body).injector().get('$browser').notifyWhenNoOutstandingRequests(callback);");
 		System.out.println("Done");
+</pre></code>
