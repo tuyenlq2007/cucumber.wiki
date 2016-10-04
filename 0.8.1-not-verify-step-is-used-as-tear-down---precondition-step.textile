@@ -1,3 +1,6 @@
+</pre></code>
+<pre><code>
+
 ##########################################################################################################################
 													#bank.feature
 ##########################################################################################################################
@@ -58,6 +61,9 @@ Scenario: Watir Dropdownlist
 
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -132,6 +138,9 @@ Scenario: GetWebtableCells
 
 
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#bank_sel_compound.feature
@@ -202,6 +211,9 @@ Scenario: Get all Web table
     Then browser 1 close	 
 
 
+
+</pre></code>
+<pre><code>
 
 
 ##########################################################################################################################
@@ -303,6 +315,9 @@ When /^browser (\d+) clickLi value "(.*?)"$/ do |driver, value|
 	$sel.clickli(driver.to_i, value)
 end
 
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -339,6 +354,9 @@ Given /^browser (\d+) do open "(.*?)" click "(.*?)" select dropdown list "(.*?)"
 	steps "When browser #{driver} selectDropdownlistByValue " << '"' << "#{dropdownlist}" << '"' <<" value " << '"' << "#{value}" << '"'	
 end
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#notverify_steps.rb
@@ -349,6 +367,9 @@ Given /^not verify browser (\d+) navigate_to "(.*?)"$/ do |driver, url|
 	$sel.notverify_navigate_to(driver.to_i, url)
 end
 
+
+</pre></code>
+<pre><code>
 
 
 
@@ -770,6 +791,9 @@ end
 
 
 
+</pre></code>
+<pre><code>
+
 
 ##########################################################################################################################
 													#watir.properties
@@ -783,6 +807,9 @@ tableOrder=>css==#main div#exampleWrap div#example div#grid.k-grid.k-widget div.
 
 
 
+</pre></code>
+<pre><code>
+
 
 
 ##########################################################################################################################
@@ -795,6 +822,9 @@ CHILDREN_CAPCOLOR1=>class_name==k-item
 Order=>xpath==.//div[3]/div[2]/div[1]/div/div[2]/table/tbody/tr[row]/td[col]
 tableOrder=>xpath==.//body/div[3]/div[2]/div[1]/div/div[2]/table/tbody
 
+
+</pre></code>
+<pre><code>
 
 
 
