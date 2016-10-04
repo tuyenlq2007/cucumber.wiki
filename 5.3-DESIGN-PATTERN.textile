@@ -1,4 +1,6 @@
 DESIGN
+<pre><code>
+
 
 #Childclass
 class FunctionalInterface   
@@ -113,3 +115,6 @@ module SomeModule
     end
 end
 puts SomeModule::InnerModule::MyClass::CONSTANT
+
+</pre></code>
+
