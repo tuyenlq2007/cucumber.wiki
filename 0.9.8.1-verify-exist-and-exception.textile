@@ -1,0 +1,51 @@
+<pre><code>
+
+	def setwebtext(i,name, value)	
+		e = nil
+		driver = @cust.getdriver(i)
+		arr_locator = @hash[name.to_sym]		
+		json = self.parsed(arr_locator)			
+		#verify exist
+		element = verifyObjectExistence(driver, json, JAVA_TIMEOUT_EXIST)		
+		if	not element.nil?			
+			begin 	
+				e = nil				
+				element.send_keys value	
+				sleep(3)
+			rescue Exception => e
+			end			
+		else
+			#yield
+			#report fail
+			raise "Element is not existed"
+		end
+	
+		# #final action
+		 if not e.nil?					
+			 #recovery action
+			 yield			
+			 #report fail
+			 #raise e
+		 end	
+	end
+	
+	def verifyObjectExistence(driver, json, iTimeout)		
+		exist = nil
+		json.each do |key,val|
+			begin 	
+				i=0
+				size = (driver.find_elements(key.to_sym, val)).length			
+				while size <= 0 && i < iTimeout do
+					sleep(0.1)
+					i=i+1	
+				end				
+				if size > 0					
+					exist = driver.find_element(key.to_sym, val)
+					break
+				end
+			end	
+		end
+		return exist
+	end
+
+</code></pre>
