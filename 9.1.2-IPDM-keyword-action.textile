@@ -1,0 +1,1040 @@
+<pre><code><pre><code>
+
+Option Explicit
+
+'==================================================================================================='
+'                                        C O N S T A N T S                                          '
+'==================================================================================================='
+Const JAVA_TIMEOUT_EXIST = 60 ' Seconds
+Const JAVA_TIMEOUT_ENABLE = 60000 ' Milliseconds
+
+
+'==================================================================================================='
+'                                                                                                   '
+'                                   F U N C T I O N S / S U B S                                     '
+'                                                                                                   '
+'==================================================================================================='
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Sets a value into a JavaEdit control.
+'@Param {JavaEdit} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SetJavaEdit( obj, sValue )
+    Const FUNC = "[SetJavaEdit] "
+    Const MAX_ATTEMPT_COUNT = 10
+    Dim iAttempt: iAttempt = 0
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Dim res
+        Do
+            iAttempt = iAttempt + 1
+            Reporter.Filter = rfDisableAll
+            On Error Resume Next
+            Call obj.Set( sValue )
+            Reporter.Filter = rfEnableAll
+            If (ReportError(Err, FUNC)) Then
+                SetJavaEdit = False
+            End If
+            On Error GoTo 0
+            ' Verify object propery without logging into Report. It's neccesary in the case when we are waiting for correct property
+            Reporter.Filter = rfDisableAll
+            res = obj.WaitProperty("value", sValue, 1000)
+            Reporter.Filter = rfEnableAll
+        Loop Until( (res) Or (iAttempt > MAX_ATTEMPT_COUNT))
+        ' Verify object propery to log into Report.
+        res = VerifyObjectProperty(obj, "value", sValue, True)
+        SetJavaEdit = res
+    Else
+        SetJavaEdit = False
+        Exit Function
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Returns a value into a JavaEdit control.
+'@Param {JavaEdit} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Variant} String - on a Success/ False - on a Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function GetJavaEdit( obj )
+    Const FUNC = "[GetJavaEdit] "
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        GetJavaEdit = obj.GetROProperty( "value" )
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            GetJavaEdit = False
+        End If
+        On Error GoTo 0
+    Else
+        GetJavaEdit = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Clicks a JavaButton control.
+'@Param {JavaButton} obj - a button object.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ClickJavaButton( obj )
+    Const FUNC = "[ClickJavaButton] "
+    Dim stepDesc: stepDesc = FUNC & "Click JavaButton (" & obj.ToString() & ")."
+    Dim res
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True) And _
+        VerifyObjectEnablement(obj, True, JAVA_TIMEOUT_ENABLE, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.Click()
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            res = False
+            Call ReportLogEvent( micFail, stepDesc, obj.ToString() & " is NOT clicked." )
+        Else
+            res = True
+            Call ReportLogEvent( micPass, stepDesc, obj.ToString() & " is clicked." )
+        End If
+        On Error GoTo 0
+        ClickJavaButton = res
+    Else
+        ClickJavaButton = False
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Clicks a JavaToolbar button.
+'@Param {JavaButton} obj - a button object.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ClickJavaButton( obj )
+    Const FUNC = "[ClickJavaButton] "
+    Dim stepDesc: stepDesc = FUNC & "Click JavaButton (" & obj.ToString() & ")."
+    Dim res
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True) And _
+        VerifyObjectEnablement(obj, True, JAVA_TIMEOUT_ENABLE, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.Click()
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            res = False
+            Call ReportLogEvent( micFail, stepDesc, obj.ToString() & " is NOT clicked." )
+        Else
+            res = True
+            Call ReportLogEvent( micPass, stepDesc, obj.ToString() & " is clicked." )
+        End If
+        On Error GoTo 0
+        ClickJavaButton = res
+    Else
+        ClickJavaButton = False
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Clicks a JavaToolbar button.
+'@Param {JavaToolbar} obj - an toolbar object.
+'@Param {String} buttonName - specified name of the toolbar.
+'@Param {Integer} iWait - value in seconds to wait.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ClickJavaToolbarButton( obj, buttonName, iWait )
+    Const FUNC = "[ClickJavaToolbarButton] "
+    Dim stepDesc: stepDesc = FUNC & "Click the '" & buttonName & "' button at the JavaToolbar."
+    Dim res
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True) And _
+        VerifyObjectEnablement(obj, True, JAVA_TIMEOUT_ENABLE, True)) Then
+        On Error Resume Next
+        ' Click the button
+        Reporter.Filter = rfDisableAll
+        Call obj.Press( buttonName )
+        Reporter.Filter = rfEnableAll
+        ' Check whether exists an error.
+        If (ReportError(Err, FUNC)) Then
+            res = False
+            Call ReportLogEvent( micFail, stepDesc, "'" & buttonName & "' is NOT clicked." )
+        Else
+            res = True
+            Call ReportLogEvent( micPass, stepDesc, "'" & buttonName & "' is clicked." )
+        End If
+        On Error GoTo 0
+        ClickJavaToolbarButton = res
+    Else
+        ClickJavaToolbarButton = False
+    End If
+    Wait(iWait)
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Clicks a JavaStaticText control.
+'@Param {JavaStaticText} obj - a button object.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ClickJavaStaticText( obj )
+    Const FUNC = "[ClickJavaStaticText] "
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.Click("10", "8")
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            ClickJavaButton = False
+        Else
+            Call ReportLogEvent( micDone, FUNC, "Click on the ("  & obj.ToString() & ")" )
+        End If
+        On Error GoTo 0
+    Else
+        ClickJavaStaticText = False
+        Exit Function
+    End If
+    ClickJavaStaticText = True
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Returns a flag of opened status of a JavaWindow.
+'@Param {JavaWindow} obj - a window object.
+'@Param {Integer} iTimeout - timeout.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function IsOpenedJavaWindow( obj, iTimeout )
+    Const FUNC = "[IsOpenedJavaWindow] "
+    If (VerifyObjectExistence(obj, True, iTimeout, True)) Then
+        Dim res: res = WaitForActiveJavaWindow( obj, 10 )
+        If res Then
+            Call ReportLogEvent( micDone, FUNC, "The '" & obj.ToString() & "' is active." )
+        Else
+            Call ReportLogEvent( micWarning, FUNC, "The '" & obj.ToString() & "' is NOT active." )
+        End If
+        IsOpenedJavaWindow = res
+    Else
+        IsOpenedJavaWindow = False
+        Exit Function
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Handles pop-up dialods/windows.
+'@Param {Object} obj - Java-object
+'@Param {Integer} iTimeout - timeout
+'-----------------------------------------------------------------------------------------------------------'
+Function WaitForActiveJavaWindow( obj, iTimeout )
+    Const FUNC = "[WaitForActiveJavaWindow] "
+    Dim iSec: iSec = 0
+    Dim res: res = False
+
+    On Error Resume Next
+    Reporter.Filter = rfDisableAll
+    Do 
+        res = (StrComp( obj.Object.isActive(), "true", 1) = 0)
+        iSec = iSec + 1
+        wait(1)
+    Loop while( Not res And (iSec < iTimeout) )
+    Reporter.Filter = rfEnableAll
+
+    If (ReportError(Err, FUNC)) Then
+        WaitForActiveJavaWindow = False
+        End If
+    On Error GoTo 0
+    WaitForActiveJavaWindow = res
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a value of a JavaList control.
+'@Param {JavaList} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectJavaList( obj, sValue )
+    Const FUNC = "[SelectJavaList] "
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.Select( sValue )
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            SelectJavaList = False
+        End If
+        On Error GoTo 0
+        SelectJavaList = VerifyObjectProperty(obj, "value", sValue, True)
+    Else
+        SelectJavaList = False
+        Exit Function
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a value of a JavaTree control.
+'@Param {JavaTree} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectJavaTree( obj, sValue )
+    Const FUNC = "[SelectJavaTree] "
+    Const  MAX_ATTEMPT_COUNT = 10
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Dim iAttempt: iAttempt = 0
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+
+        Do 
+            Err.Clear
+            Wait(1)
+            Call obj.Select( sValue )
+            iAttempt = iAttempt + 1
+        Loop Until( (Err.Number = 0) Or (iAttempt >= MAX_ATTEMPT_COUNT) )
+
+        Reporter.Filter = rfEnableAll
+
+        If (ReportError(Err, FUNC)) Then
+            SelectJavaTree = False
+        End If
+
+        On Error GoTo 0
+        SelectJavaTree = VerifyObjectProperty(obj, "value", sValue, True)
+    Else
+        SelectJavaTree = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a value of a JavaMenu control.
+'@Param {JavaMenu} obj - a menu object.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectJavaMenuObject( obj, sMenuPath )
+    Const FUNC = "[SelectJavaMenuObject] "
+    Dim res: res = True
+
+    On Error Resume Next
+    Reporter.Filter = rfDisableAll
+    Call obj.Select()
+    Reporter.Filter = rfEnableAll
+    If (ReportError(Err, FUNC)) Then
+        res = False
+        Call ReportLogEvent( micFail, FUNC & "Select JavaMenu (" & obj.ToString() & ").", "Menu item " & sMenuPath & " is NOT selected." )
+    Else
+        res = True
+        Call ReportLogEvent( micPass, FUNC & "Select JavaMenu (" & obj.ToString() & ").", "Menu item " & sMenuPath & " is selected." )
+    End If
+    On Error GoTo 0
+    SelectJavaMenuObject = res
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a checkable item of a JavaMenu control.
+'@Param {JavaWin} objWin - a window object.
+'@Param {JavaTree} objTree - a tree object.
+'@Param {JavaMenu} objMenu - a menu object.
+'@Param {JavaMenu} MenuItemText - a menu object.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectCheckableJavaMenuObject( objWin, objTree, objMenu, MenuItemText, Status )
+    Const FUNC = "[SelectCheckableJavaMenuObject] "
+    Dim StepDesc: StepDesc = FUNC & "Click checkable JavaMenu (" & objTree.ToString() & ")."
+
+    Status = LCase(CStr(Status))
+
+    ' Get status.
+    Dim actStatus: actStatus = GetJavaMenuItemStatus( objWin, MenuItemText )
+    If (actStatus = H_ERR) Then
+        SelectCheckableJavaMenuObject = False
+        Exit Function
+    End If
+
+    ' Check status for correct state
+    If (actStatus = Status) Then
+        SelectCheckableJavaMenuObject = True
+        Exit Function
+    End If
+
+    ' Clicking at the item to change the state
+    On Error Resume Next
+    Reporter.Filter = rfDisableAll
+    Call objMenu.Select()
+    Reporter.Filter = rfEnableAll
+    Wait (1)
+
+    If (ReportError(Err, FUNC)) Then
+        Call ReportLogEvent( micFail, StepDesc, "Menu item " & MenuItemText & " is NOT selected." )
+        SelectCheckableJavaMenuObject = False
+        Exit Function
+    Else
+        Call ReportLogEvent( micPass, StepDesc, "Menu item " & MenuItemText & " is selected." )
+        SelectCheckableJavaMenuObject = True
+    End If
+
+    On Error GoTo 0
+
+    ' Get status. 
+    ' The following steps are required OpenContextMenu one more time.
+
+'    actStatus = GetJavaMenuItemStatus( objWin, MenuItemText )
+'    If (actStatus = H_ERR) Then
+'        SelectCheckableJavaMenuObject = False
+'        Exit Function
+'    End If
+
+    ' Logging
+'    If (actStatus = Status) Then
+'        Call ReportLogEvent( micPass, StepDesc, "Menu item " & MenuItemText & " is selected." )
+'        SelectCheckableJavaMenuObject = True
+'    Else
+'        Call ReportLogEvent( micFail, StepDesc, "Menu item " & MenuItemText & " is NOT selected." & vbCrLf & _
+'            "Expected state = '" & Status & "'." & vbCrLf & _
+'            "Actual state = '" & actStatus & "'." )
+'        SelectCheckableJavaMenuObject = True
+'    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Verifies a value of a JavaTree control.
+'@Param {JavaTree} obj - an edit field object.
+'@Param {Integer} ItemIndex - an index of item under test.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyJavaTreeItem( obj, ItemIndex, sValue )
+    Const FUNC = "[VerifyJavaTreeItem] "
+    Dim StepDesc: StepDesc = FUNC & "Verification of the JavaTree's item <" & sValue & ">."
+    Dim i, sActualItem
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+        Reporter.Filter = rfDisableAll
+        ' Receive actual item name.
+        sActualItem = obj.GetItem(ItemIndex-1)
+        Reporter.Filter = rfEnableAll
+        VerifyJavaTreeItem = (Not ReportError(Err, FUNC))
+        On Error GoTo 0
+
+        If (sActualItem = sValue) Then
+            Call ReportLogEvent(micPass, StepDesc, "Item[" & ItemIndex & "] is:" & sActualItem & ".")
+            VerifyJavaTreeItem = True
+        Else
+            Call ReportLogEvent(micFail, StepDesc, "Item[" & ItemIndex & "] is:" & sActualItem & ".")
+            VerifyJavaTreeItem = False
+        End If
+    Else
+        VerifyJavaTreeItem = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Expands a JavaTree item.
+'@Param {JavaTree} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ExpandJavaTreeItem( obj, sValue )
+    Const FUNC = "[ExpandJavaTreeItem] "
+    Dim StepDesc: StepDesc = FUNC & "Expand a JavaTree item <" & sValue & ">."
+    Dim i, sActualItem
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+        Reporter.Filter = rfDisableAll
+        Call obj.Expand( sValue )
+        Reporter.Filter = rfEnableAll
+        ExpandJavaTreeItem = (Not ReportError(Err, FUNC & sValue))
+        Wait (4) ' Waiting for expanding
+        On Error Resume Next
+        On Error GoTo 0
+    Else
+        ExpandJavaTreeItem = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Activates a JavaTree item.
+'@Param {JavaTree} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ActivateJavaTreeItem( obj, sValue )
+    Const FUNC = "[ActivateJavaTreeItem] "
+    Dim StepDesc: StepDesc = FUNC & "Activates a JavaTree item <" & sValue & ">."
+    Dim i, sActualItem
+
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+        Reporter.Filter = rfDisableAll
+        Call obj.Activate( sValue )
+        Reporter.Filter = rfEnableAll
+        ActivateJavaTreeItem = (Not ReportError(Err, FUNC & sValue))
+        Wait (4) ' Waiting for expanding
+        On Error Resume Next
+        On Error GoTo 0
+    Else
+        ActivateJavaTreeItem = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a ContextMenu on a JavaTree item.
+'@Param {JavaWindow} objWin - reference to an window object.
+'@Param {JavaTree} objTree - reference to a tree object.
+'@Param {String} sTreeItemText - a Tree item.
+'@Param {String} MenuItemLevel1 - Menu item (1-st level).
+'@Param {String} MenuItemLevel2 - Menu item (2-st level).
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectContextMenuJavaTree( objWin, objTree, sValue, MenuItemLevel1, MenuItemLevel2 )
+    Const FUNC = "[SelectContextMenuJavaTree] "
+    Dim StepDesc: StepDesc = FUNC & "Select a context menu item on a JavaTree item <" & sValue & ">."
+    Dim i, sActualItem
+
+    If (VerifyObjectExistence(objTree, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+        Reporter.Filter = rfDisableAll
+        Call objTree.OpenContextMenu( sValue )
+        Reporter.Filter = rfEnableAll
+        If (Not ReportError(Err, FUNC)) Then
+            If (DetectAndSelectCorrectJavaMenuItem( objWin, MenuItemLevel1, MenuItemLevel2, Null )) Then
+                SelectContextMenuJavaTree = True
+                Call ReportLogEvent( micPass, StepDesc, "Menu item is selected." )
+            End If
+        End If
+        On Error Resume Next
+        On Error GoTo 0
+    Else
+        SelectContextMenuJavaTree = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a checkable ContextMenu item on a JavaTree item.
+'@Param {JavaWindow} objWin - reference to an window object.
+'@Param {JavaTree} objTree - reference to an object.
+'@Param {String} sTreeItemText - a Tree item.
+'@Param {Boolean} Status - a status (Check/Uncheck).
+'@Param {String} MenuItemLevel1 - Menu item (1-st level).
+'@Param {String} MenuItemLevel2 - Menu item (2-st level).
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectCheckableContextMenuJavaTree( byRef objWin, byRef objTree, sTreeItemText, Status, MenuItemLevel1, MenuItemLevel2, MenuItemLevel3 )
+    Const FUNC = "[SelectCheckableContextMenuJavaTree] "
+    Dim StepDesc: StepDesc = FUNC & "Select checkable item of a context menu on a JavaTree item <" & sTreeItemText & ">."
+    Dim i, sActualItem
+
+    If (VerifyObjectExistence(objTree, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+        Reporter.Filter = rfDisableAll
+        ' Open context menu
+        Call objTree.OpenContextMenu( sTreeItemText )
+        Wait (1)
+        On Error GoTo 0
+        Reporter.Filter = rfEnableAll
+        If ( ReportError(Err, FUNC)) Then
+            SelectCheckableContextMenuJavaTree = False
+            Exit Function
+        End If
+
+        ' Detect necessary JavaMenu object
+        Dim objMenu, sMenuPath
+        If (Not DetectCorrectJavaMenuObj( objWin, MenuItemLevel1, MenuItemLevel2, MenuItemLevel3, objMenu, sMenuPath )) Then
+            SelectCheckableContextMenuJavaTree = False
+            Exit Function
+        End If
+
+        ' Click specified menu item.
+        If (SelectCheckableJavaMenuObject(objWin, objTree, objMenu, MenuItemLevel1, Status)) Then
+            SelectCheckableContextMenuJavaTree = True
+            Call ReportLogEvent( micPass, StepDesc, "Menu item is selected." )
+        End If
+    Else
+        SelectCheckableContextMenuJavaTree = False
+        Exit Function
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Expands and activates a JavaTree node by specified path.
+'@Param {JavaTree} obj - necessary tree.
+'@Param {String} nodePath - a Tree item.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function ActivateJavaTreeNodeRecursively(obj, nodePath)
+    Const FUNC = "[ActivateJavaTreeNodeRecursively] "
+    Dim stepDesc: stepDesc = FUNC & "Expand & Activate a node of the JavaTree (" & obj.ToString() & ")."
+    Dim res
+
+    ' Verify existence of a tree.
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        On Error Resume Next
+
+        ' Get node count of the path
+        arr = Split( nodePath, ";" )
+        nodeCount = UBound(arr)
+
+        ' Expand the tree recursively
+        Dim i: i = -1
+        Dim arr, node, nodeCount
+        Do 
+            i = i+1
+
+            ' Compile a string for the current node.
+            arr = Split( nodePath, ";", i+2 )
+            ReDim Preserve arr(i)
+            node = Join( arr, ";" )
+
+            ' Activate the current node.
+            Reporter.Filter = rfDisableAll
+            Call obj.Activate( node )
+            Reporter.Filter = rfEnableAll
+        Loop Until(i = nodeCount)
+
+        ' Logging
+        If (ReportError(Err, FUNC)) Then
+            res = False
+            Call ReportLogEvent( micFail, stepDesc, "'" & nodePath & "' is NOT expanded." )
+        Else
+            res = True
+            Call ReportLogEvent( micPass, stepDesc, "'" & nodePath & "' is expanded." )
+        End If
+        On Error GoTo 0
+        ActivateJavaTreeNodeRecursively = res
+    Else
+        ActivateJavaTreeNodeRecursively = False
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Recieves status of JavaMenuItem.
+'@Param {JavaTree} obj - necessary tree.
+'@Param {String} nodePath - a Tree item.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function GetJavaMenuItemStatus( objWin, MenuItemText )
+    Const FUNC = "[GetJavaMenuItemStatus] "
+    Dim StepDesc: StepDesc = FUNC & "Get state of checkable menu item <" & MenuItemText & ">."
+
+    On Error Resume Next
+    ' Describe menu item which contains info about status.
+    Dim oDesc: Set oDesc = Description.Create()
+    oDesc("to_class").Value = "JavaMenu"
+    oDesc("toolkit class").Value = "javax\.swing\.JCheckBoxMenuItem"
+    oDesc("class description").Value = "menu_item"
+    oDesc("label").Value = MenuItemText
+
+    Dim StepDetails: StepDetails = _
+        "to_class = '" & oDesc("to_class").Value & "'" & vbCrLf & _
+        "toolkit class = '" & oDesc("toolkit class").Value & "'" & vbCrLf & _
+        "class description = '" & oDesc("class description").Value & "'" & vbCrLf & _
+        "label = '" & oDesc("label").Value & "'"
+
+    ' Get list of menu item(s). It should be alone only. (count = 1)
+    Dim List: Set List = objWin.ChildObjects(oDesc)
+    ' Get menu items count by specified parameters.
+    Reporter.Filter = rfDisableAll
+    Dim cnt: cnt = List.Count
+    Reporter.Filter = rfEnableAll
+
+    ' Exit from the function if an error happened.
+    If (ReportError(Err, FUNC)) Then
+        GetJavaMenuItemStatus = H_ERR
+        Exit Function
+    End If
+
+    On Error GoTo 0
+
+    ' If item(s) exist(s) - get state of the first of them.
+    If (cnt > 0) Then
+        ' Show a warning in the case of a few found items.
+        If (cnt > 1) Then
+            Call ReportLogEvent( micWarning, StepDesc, "QTP found a few (" & CStr(cnt) & ") menu items by specified parameters:" & vbCrLf & StepDetails)
+        End If
+
+        ' Get state if it exists.
+        If (VerifyObjectExistence(List(0), True, 1, True)) Then
+            Reporter.Filter = rfDisableAll
+            GetJavaMenuItemStatus = List(0).Object.getState()
+            Reporter.Filter = rfEnableAll
+        Else
+            GetJavaMenuItemStatus = H_ERR
+        End If
+    Else
+        Call ReportLogEvent( micFail, StepDesc, "QTP not found menu item by specified parameters:" & vbCrLf & StepDetails)
+        GetJavaMenuItemStatus = H_ERR
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a menu item of the Teamcenter.
+'@Param {JavaTree} obj - necessary tree.
+'@Param {String} sItem1 - Menu item of the 1st level.
+'@Param {String} sItem2 - Menu item of the 2nd level.
+'@Param {String} sItem3 - Menu item of the 3rd level.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function DetectAndSelectCorrectJavaMenuItem( objWin, sItem1, sItem2, sItem3 )
+    Const FUNC = "[DetectAndSelectCorrectJavaMenuItem] "
+    Dim obj, sMenuPath
+
+    If (Not IsNull(sItem1)) Then
+        If (Not IsNull(sItem2)) Then
+            If (Not IsNull(sItem3)) Then
+                Set obj = objWin.JavaMenu(sItem1).JavaMenu(sItem2).JavaMenu(sItem3)
+                sMenuPath = "'" & sItem1 & "'->'" & sItem2 & "'->'" & sItem3 & "'"
+            Else 
+                ' No an item menu of 3-rd level.
+                Set obj = objWin.JavaMenu(sItem1).JavaMenu(sItem2)
+                sMenuPath = "'" & sItem1 & "'->'" & sItem2 & "'"
+            End If
+        Else 
+            ' No an item menu of 2-nd level.
+            Set obj = objWin.JavaMenu(sItem1)
+            sMenuPath = "'" & sItem1 & "'"
+        End If
+        DetectAndSelectCorrectJavaMenuItem = SelectJavaMenuObject( obj, sMenuPath )
+    Else 
+        ' No an item menu of 1-st level.
+        Call ReportLogEvent(micWarning, FUNC, "All menu items are NULL. Menu action will not perform.")
+        DetectAndSelectCorrectJavaMenuItem = False
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Detect correct menu item level.
+'@Param {JavaTree} obj - necessary tree.
+'@Param {String} sItem1 - Menu item of the 1st level.
+'@Param {String} sItem2 - Menu item of the 2nd level.
+'@Param {String} sItem3 - Menu item of the 3rd level.
+'@Outparam {Object} outObjMenu - defined MenuItem object .
+'@Outparam {String} outMenuPathStr - Menu path of the object as a string (Example: "File->Close").
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function DetectCorrectJavaMenuObj( objWin, sItem1, sItem2, sItem3, outObjMenu, outMenuPathStr )
+    Const FUNC = "[DetectCorrectJavaMenuObj] "
+
+    If (Not IsNull(sItem1)) Then
+        If (Not IsNull(sItem2)) Then
+            If (Not IsNull(sItem3)) Then
+                Set outObjMenu = objWin.JavaMenu(sItem1).JavaMenu(sItem2).JavaMenu(sItem3)
+                outMenuPathStr = "'" & sItem1 & "'->'" & sItem2 & "'->'" & sItem3 & "'"
+            Else 
+                ' No an item menu of 3-rd level.
+                Set outObjMenu = objWin.JavaMenu(sItem1).JavaMenu(sItem2)
+                outMenuPathStr = "'" & sItem1 & "'->'" & sItem2 & "'"
+            End If
+        Else 
+            ' No an item menu of 2-nd level.
+            Set outObjMenu = objWin.JavaMenu(sItem1)
+            outMenuPathStr = "'" & sItem1 & "'"
+        End If
+        DetectCorrectJavaMenuObj = True
+    Else 
+        ' No an item menu of 1-st level.
+        Call ReportLogEvent(micWarning, FUNC, "All menu items are NULL. Menu action will not perform.")
+        DetectCorrectJavaMenuObj = False
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a value of a JavaTab control.
+'@Param {JavaTab} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SelectJavaTab( obj, sValue )
+    Const FUNC = "[SelectJavaTab] "
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.Select( sValue )
+        Reporter.Filter = rfEnableAll
+        If (ReportError(Err, FUNC)) Then
+            SelectJavaTab = False
+        End If
+        On Error GoTo 0
+        SelectJavaTab = VerifyObjectProperty(obj, "value", sValue, True)
+    Else
+        SelectJavaTab = False
+        Exit Function
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'@Description Selects a value of a JavaCheckBox control.
+'@Param {JavaCheckBox} obj - an edit field object.
+'@Param {String} sValue - a string value, that should be typed.
+'@Return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function SetJavaCheckBox( obj, bValue )
+    Const FUNC = "[SetJavaCheckBox] "
+    If (VerifyObjectExistence(obj, True, JAVA_TIMEOUT_EXIST, True)) Then
+        ' Define values for using.
+        Dim expValue,toBeValue
+        If (bValue) Then
+            expValue = 1
+            toBeValue = "ON"
+        Else
+            expValue = 0
+            toBeValue = "OFF"
+        End If
+
+        On Error Resume Next
+        ' Get current status
+        Reporter.Filter = rfDisableAll
+        Dim curValue: curValue = obj.GetROProperty("value")
+        Reporter.Filter = rfEnableAll
+
+        ' Check whether we should set a new value.
+        If (curValue <> expValue) Then
+            ' If the state is not expected.
+            Reporter.Filter = rfDisableAll
+            Call obj.Set( toBeValue )
+            Reporter.Filter = rfEnableAll
+
+            SetJavaCheckBox = ReportError(Err, FUNC)
+        End If
+
+        On Error GoTo 0
+        SetJavaCheckBox = VerifyObjectProperty(obj, "value", expValue, True)
+    Else
+        SetJavaCheckBox = False
+        Exit Function
+    End If
+End Function
+
+
+</code></pre></code></pre>
+
+
+<pre><code><pre><code>
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Verifies the existence of an object.
+'  @param {JavaObject} obj - an UI object.
+'  @param {Boolean} bExpectedStatus - expected status.
+'  @param {Integer} iTimeout - timeout.
+'  @param {Boolean} bLogging - (True: result will be logged / False: result won't be logged )
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyObjectExistence( obj, bExpectedStatus, iTimeout, bLogging )
+    Const FUNC = "[VerifyObjectExistence] "
+    Dim verbPass, verbFail
+    Dim bDoesItExist
+
+    Reporter.Filter = rfDisableAll
+    If (bExpectedStatus) Then   ' Should exists
+        verbPass = "exists"
+        verbFail = "does NOT exist"
+        bDoesItExist = obj.Exist(iTimeout)
+    Else                        ' Should not exists
+        verbPass = "does NOT exist"
+        verbFail = "exists"
+        Dim i: i = 0
+        Do while(obj.Exist(0) Or (i > iTimeout))
+            Wait(1)
+        Loop
+    End If
+
+    If (bLogging) Then
+        Reporter.Filter = rfEnableAll
+    End If
+    Dim sStep: sStep = "Object existence verification. (" & obj.ToString() & ")"
+
+    If (bDoesItExist = bExpectedStatus) Then
+        Call ReportLogEvent( micPass, FUNC & sStep, "The '" & obj.ToString() & "' " & verbPass & "." )
+        VerifyObjectExistence = True
+    Else
+        Set Props = obj.GetTOProperties()
+        Dim allPropInStr: allPropInStr = ""
+        For i = 0 To (Props.Count - 1)
+            allPropInStr = allPropInStr & vbCrLf & Props(i).Name & " = " & Props(i).Value
+        Next
+        Call ReportLogEvent( micFail, FUNC & sStep, "The '" & obj.ToString() & "' " & verbFail & ". Test object identification properties are the following:" & allPropInStr )
+        VerifyObjectExistence = False
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Verifies enablement of an object.
+'  @param {JavaObject} obj - an UI object.
+'  @param {Boolean} bExpectedStatus - expected status.
+'  @param {Integer} iTimeout - timeout.
+'  @param {Boolean} bLogging - (True: result will be logged / False: result won't be logged )
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyObjectEnablement( obj, bExpectedStatus, iTimeout, bLogging )
+    Const FUNC = "[VerifyObjectEnablement] "
+    Dim sStep: sStep = "Object enablement verification. (" & obj.ToString() & ")"
+
+    Reporter.Filter = rfDisableAll
+    Dim bEnabled: bEnabled = obj.WaitProperty("enabled", 1, iTimeout)
+    If (bLogging) Then
+        Reporter.Filter = rfEnableAll
+    End If
+
+    If (bEnabled = bExpectedStatus) Then
+        Call ReportLogEvent( micPass, FUNC & sStep, "The '" & obj.ToString() & "' is enabled." )
+    Else
+        Call ReportLogEvent( micFail, FUNC & sStep, "The '" & obj.ToString() & "' is NOT enabled." )
+    End If
+
+    VerifyObjectEnablement = bEnabled
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Verifies specified object property.
+'  @param {JavaObject} obj - an UI object.
+'  @param {String} sPropertyName - property name that should be verified.
+'  @param {String} sExpected - an expected value of the property.
+'  @param {Boolean} bLogging - (True: result will be logged / False: result won't be logged )
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyObjectProperty( obj, sPropertyName, sExpected, bLogging )
+    Const FUNC = "[VerifyObjectProperty] "
+    Dim sStep: sStep = "Object property <" & sPropertyName & "> verification. (" & obj.ToString() & ")"
+
+    ' Check whether an object exists.
+    If (VerifyObjectExistence(obj, True, TIMEOUT_EXIST, bLogging)) Then
+        Reporter.Filter = rfDisableAll
+        On Error Resume Next
+        Call obj.WaitProperty( sPropertyName, sExpected, 1000 )
+        Dim sActual: sActual = Trim(obj.GetROProperty(sPropertyName))
+        If (ReportError(Err, FUNC)) Then
+            VerifyObjectProperty = False
+            Exit Function
+        End If
+        On Error GoTo 0
+        If (bLogging) Then
+            Reporter.Filter = rfEnableAll
+        End If
+        VerifyObjectProperty = True
+    Else
+        VerifyObjectProperty = False
+        Exit Function
+    End If
+
+    If (StrComp( sExpected, sActual ) = 0) Then
+        VerifyObjectProperty = True
+        Call ReportLogEvent( micPass, FUNC & sStep, "Object: '" & obj.ToString() & "' for the '" & sPropertyName & "' property has a value: " & sActual )
+    Else
+        VerifyObjectProperty = False
+        Call ReportLogEvent( micFail, FUNC & sStep, "Object: '" & obj.ToString() & "'" & vbCrLf & _
+                                                    "Property: '" & sPropertyName & "'" & vbCrLf & _
+                                                    "Expected value: '" & sExpected & "'" & vbCrLf & _
+                                                    "Actual value: '" & sActual & "'" )
+    End If
+
+    Reporter.Filter = rfEnableAll
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Verifies whether a window is opened.
+'  @param {JavaWindow} obj - an window.
+'  @param {Boolean} status - expected status.
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyJavaWindow( obj, bExpStatus )
+    Const FUNC = "[VerifyJavaWindow] "
+    Dim sStep: sStep = "Window verification. (" & obj.ToString() & ")"
+    Dim status, text, iTimeout
+
+    If (bExpStatus) Then
+        status = IsOpenedJavaWindow( obj, TIMEOUT_EXIST )
+        iTimeout = TIMEOUT_EXIST
+        text = "opened"
+    Else
+        Dim iAttempt: iAttempt = 0
+        Reporter.Filter = rfDisableAll
+        Do while(obj.Exist(1) And (iAttempt < 10))
+            iAttempt = iAttempt + 1
+        Loop
+        Reporter.Filter = rfEnableAll
+        iTimeout = iAttempt
+        text = "closed"
+    End If
+
+    If (status = bExpStatus) Then
+        VerifyJavaWindow = True
+        Call ReportLogEvent( micPass, FUNC & sStep, "The window is " & text & "." )
+    Else
+        VerifyJavaWindow = False
+        Call ReportLogEvent( micFail, FUNC & sStep, "The window is NOT " & text & ". Timeout is: " & CStr(iTimeout) & " secs." )
+    End If
+End Function
+
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Verifies whether a window is opened.
+'  @param {Window} obj - an window.
+'  @param {Boolean} status - expected status.
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyWindow( obj, bExpStatus )
+    Const FUNC = "[VerifyWindow] "
+    Dim sStep: sStep = "Window verification. (" & obj.ToString() & ")"
+    Dim status, text, iTimeout
+
+    If (bExpStatus) Then
+        status = IsOpenedWindow( obj, TIMEOUT_EXIST )
+        iTimeout = TIMEOUT_EXIST
+        text = "opened"
+    Else
+        Dim iAttempt: iAttempt = 0
+        Reporter.Filter = rfDisableAll
+        Do while(obj.Exist(1) And (iAttempt < 10))
+            iAttempt = iAttempt + 1
+        Loop
+        Reporter.Filter = rfEnableAll
+        iTimeout = iAttempt
+        text = "closed"
+    End If
+
+    If (status = bExpStatus) Then
+        VerifyWindow = True
+        Call ReportLogEvent( micPass, FUNC & sStep, "The window is " & text & "." )
+    Else
+        VerifyWindow = False
+        Call ReportLogEvent( micFail, FUNC & sStep, "The window is NOT " & text & ". Timeout is: " & CStr(iTimeout) & " secs." )
+    End If
+End Function
+
+'-----------------------------------------------------------------------------------------------------------'
+'  Veri two strings with logging.
+'  @param {String} ActStr - expected string.
+'  @param {String} ExpStr - Actual string.
+'  @param {String} StepDesc - Step description for logging.
+'  @return {Boolean} Success/Failure.
+'-----------------------------------------------------------------------------------------------------------'
+Function VerifyString( ActStr, ExpStr, StepDesc )
+    If ( StrComp(ActStr, ExpStr) = 0 ) Then
+        VerifyString = True
+        Call ReportLogEvent( micPass, StepDesc, "Verification is successful: '" & ActStr & "'." )
+    Else
+        VerifyString = False
+        Call ReportLogEvent( micFail, StepDesc, "Verification is failed.'" & vbCrLf & "Actual: '" & ActStr & "'." & vbCrLf & "Expected: '" & ExpStr & "'.")
+    End If
+End Function
+
+
+
+</code></pre></code></pre>
