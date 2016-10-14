@@ -1,0 +1,15 @@
+<pre><code><pre><code>
+
+function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;};
+angular.element(getElementByXpath("//input[contains(@aria-label,'Enter date')]")).triggerHandler("input");
+angular.element(getElementByXpath("//input[contains(@aria-label,'Enter date')]")).val("23-Apr-16");
+
+
+</code></pre></code></pre>
+<pre><code><pre><code>
+
+function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;};
+getElementByXpath("//input[contains(@id,'input-38')]").value="26-Apr-16";
+
+
+</code></pre></code></pre>
