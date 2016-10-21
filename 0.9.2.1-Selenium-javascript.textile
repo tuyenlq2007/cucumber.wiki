@@ -1,3 +1,14 @@
+<pre><code>
+
+#javascript
+function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;};
+#jquery
+getElementByXpath("//div[contains(@class,'FlightSearchForm__roundtrip-container')]/form/div/div/div/input").value='C'
+#angular
+String s = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;};try {if (angular.getTestability(getElementByXpath(" + '"' + sXpath +'"' + ")).whenStable){return " +'"' + "true" +'"' + "}}catch (e){return " +'"' + "false" +'"' + " };";
+
+</code></pre>
+
 
 
 # sendkeys & click
