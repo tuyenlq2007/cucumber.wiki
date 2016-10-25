@@ -9,5 +9,15 @@ https://material.angularjs.org/latest/demo/switch
 angular.element($0).scope().demoCtrl.editOnCodepen()
 
 </pre></code>
+
+
 <pre><code>
 
+		final WebDriver driver = new ChromeDriver();
+		driver.get("http://demos.telerik.com/kendo-ui/grid/angular");		
+		 JavascriptExecutor js =(JavascriptExecutor)driver;
+		 String sXpath="//th[@data-field='FirstName']";
+		 String s = "function getElementByXpath(path) { return document.evaluate(path, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;};angular.element(getElementByXpath(" + '"' + "//th[@data-field='FirstName']" +'"' + ")).injector().get('$browser').notifyWhenNoOutstandingRequests(function(){alert (" +'"' + "yes" +'"' + ");});";
+		 js.executeScript(s);
+
+</pre></code>
